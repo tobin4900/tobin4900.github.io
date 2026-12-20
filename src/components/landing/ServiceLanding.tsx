@@ -153,11 +153,11 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
       {ph && ph.files.length > 1 && (
         <section aria-label="Gallery" className="pt-16 sm:pt-24">
           <Wrap>
-            <ul className={`grid gap-3 sm:gap-4 ${ph.files.length === 2 ? "grid-cols-2" : ph.files.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
+            <ul className={`grid gap-3 sm:gap-4 ${ph.files.length === 2 ? "grid-cols-1" : ph.files.length === 3 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
               {ph.files.slice(1).map((_, i) => (
-                <li key={i} className={`overflow-hidden ${i === 0 && ph.files.length === 4 ? "col-span-2 sm:col-span-2" : ""}`}>
+                <li key={i} className={`overflow-hidden ${ph.files.length === 4 && i === 2 ? "col-span-2 sm:col-span-1" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src(i + 1)} alt={ph.alt[i + 1] ?? ""} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover" />
+                  <img src={src(i + 1)} alt={ph.alt[i + 1] ?? ""} loading="lazy" className={`lp-r w-full object-cover ${ph.files.length === 2 ? "aspect-[16/9] sm:aspect-[21/9]" : ph.files.length === 4 && i === 2 ? "aspect-[2/1] sm:aspect-[4/3]" : "aspect-[4/3]"}`} />
                 </li>
               ))}
             </ul>
