@@ -3,7 +3,7 @@ import { site, telUrl, whatsappUrl } from "@/lib/site";
 export function Hero() {
   return (
     <section id="top" className="pt-32 sm:pt-40">
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
         <div>
           <h1 className="font-display text-[2.9rem] leading-[1.02] tracking-tight text-balance sm:text-7xl">
             A website that brings your local business more customers.
@@ -22,7 +22,7 @@ export function Hero() {
           </div>
         </div>
 
-        <aside aria-label="Pricing" className="border-t-2 border-fg pt-5 lg:pb-2">
+        <aside aria-label="Pricing" className="rounded-2xl border border-border-strong bg-white/60 p-6 sm:p-8">
           <p className="text-sm text-muted">Websites starting as low as</p>
           <p className="font-display text-7xl leading-none tracking-tight sm:text-8xl">{site.startingPrice}</p>
           <p className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">Price is negotiable</p>
