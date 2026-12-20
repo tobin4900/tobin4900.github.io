@@ -27,7 +27,10 @@ export function RepairLanding() {
         </Wrap>
       </header>
 
-      <section id="top" className="lp-dark relative overflow-hidden">
+      <section id="top" className="lp-dark relative isolate overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/photos/repair/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#0b1220]/85" />
         <Wrap className="grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr] lg:py-24">
           <div>
             <p className="inline-block rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white/80">Walk in. Walk out in an hour.</p>
@@ -39,6 +42,19 @@ export function RepairLanding() {
             </ul>
           </div>
           <div id="price"><RepairPriceChecker /></div>
+        </Wrap>
+      </section>
+
+      <section aria-label="Our workbench" className="pt-10">
+        <Wrap>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {[["a", "Technician repairing a phone under a work lamp"], ["c", "Technician working at a microscope on a circuit board"]].map(([f, al]) => (
+              <li key={f} className="overflow-hidden rounded-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/repair/${f === "a" ? "b" : "c"}.jpg`} alt={al} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+              </li>
+            ))}
+          </ul>
         </Wrap>
       </section>
 

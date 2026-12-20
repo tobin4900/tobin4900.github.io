@@ -40,8 +40,10 @@ export function ShopLanding() {
             <div className="mt-8 flex flex-wrap gap-3"><a href={WA} className="lp-btn">Order on WhatsApp</a><a href="#shop" className="lp-btn-ghost">Browse products</a></div>
           </div>
           <div className="grid grid-cols-2 gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/shop/a.jpg" alt="Basket of fresh tomatoes, squash, cucumber and cabbage" className="lp-r col-span-2 aspect-[16/9] w-full object-cover" />
             {cats.map(([n, s, c]) => (
-              <div key={n} className="lp-r flex aspect-square flex-col justify-end p-5" style={{ background: c }}><h2 className="text-xl font-bold">{n}</h2><p className="text-xs opacity-70">{s}</p></div>
+              <div key={n} className="lp-r flex aspect-[3/2] flex-col justify-end p-4" style={{ background: c }}><h2 className="text-xl font-bold">{n}</h2><p className="text-xs opacity-70">{s}</p></div>
             ))}
           </div>
         </Wrap>

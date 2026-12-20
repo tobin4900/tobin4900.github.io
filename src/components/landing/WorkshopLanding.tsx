@@ -31,7 +31,10 @@ export function WorkshopLanding() {
         </Wrap>
       </header>
 
-      <section id="top" className="py-16 sm:py-28">
+      <section id="top" className="relative isolate overflow-hidden py-16 sm:py-28">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/photos/workshop/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#101012]/85" />
         <Wrap className="grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="lp-accent text-sm font-semibold uppercase tracking-[0.25em]">Multi-brand car service · Hyderabad</p>
@@ -42,6 +45,19 @@ export function WorkshopLanding() {
           <ul className="lp-line border-t">
             {[["12,000+", "Cars serviced"], ["4.8 / 5", "Customer rating"], ["6 months", "Warranty on repairs"]].map(([v, l]) => (
               <li key={l} className="lp-line flex items-baseline justify-between border-b py-4"><span className="lp-muted">{l}</span><span className="lp-display lp-accent text-4xl font-bold">{v}</span></li>
+            ))}
+          </ul>
+        </Wrap>
+      </section>
+
+      <section aria-label="Our workshop" className="pt-16 sm:pt-24">
+        <Wrap>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {[["b", "Mechanic working under a car on a lift"], ["c", "Mechanic checking a car in a clean service bay"]].map(([f, al]) => (
+              <li key={f} className="overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/workshop/${f}.jpg`} alt={al} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+              </li>
             ))}
           </ul>
         </Wrap>

@@ -15,6 +15,7 @@ const salonTheme = themeStyle({
   fontD: salonD.style.fontFamily, fontB: salonB.style.fontFamily,
 });
 const salon: ServiceConfig = {
+  photos: { dir: "salon", files: ["a", "b", "c"], alt: ["Bright salon floor with illuminated mirrors and styling chairs", "Styling stations beside large windows", "Shampoo area at the salon"] },
   ctaTitle: "Treat yourself. You have earned it.", blurb: "A calm space for hair, skin and nails in the heart of Bandra.", highlights: ["Open Tuesday to Sunday, 10 AM to 8 PM", "Walk-ins welcome", "Bridal trial included"], heroFact: ["Next free slot", "Today, 5:30 PM"], name: "Aura Salon & Spa", logo: "scissors", tag: "Bandra West, Mumbai", hero: "split", heroIcon: "sparkle", phone: PHONE,
   headline: "Hair, skin and a little time for yourself.",
   sub: "Expert stylists, a calm space and products we trust. Walk in or book a slot that suits you, including evenings and Sundays.",
@@ -48,6 +49,7 @@ const gymTheme = themeStyle({
   fontD: gymD.style.fontFamily, fontB: gymB.style.fontFamily,
 });
 const gym: ServiceConfig = {
+  photos: { dir: "gym", files: ["a", "b", "c"], alt: ["Gym floor with strength machines", "Rows of benches and dumbbells", "Training floor with free weights"] },
   upper: true, ctaTitle: "Your first day is on us.", blurb: "Strength, cardio and classes in the heart of Koregaon Park.", highlights: ["Free trial day", "Open 5 AM to 11 PM", "Certified coaches on the floor"], navServices: "Plans", name: "IronCore Fitness", logo: "dumbbell", tag: "Koregaon Park, Pune", hero: "band", heroIcon: "dumbbell", phone: PHONE,
   headline: "Train hard. Get stronger. Stay consistent.",
   sub: "A fully equipped gym with certified coaches, group classes and a community that keeps you showing up. Your first day is free.",
@@ -81,6 +83,7 @@ const coachTheme = themeStyle({
   fontD: coachD.style.fontFamily, fontB: coachD.style.fontFamily,
 });
 const coach: ServiceConfig = {
+  photos: { dir: "coaching", files: ["a", "b", "c"], alt: ["Teacher at the board during a class", "Students attending a coaching class", "Students writing in a classroom"] },
   ctaTitle: "Give your child a stronger start.", blurb: "Small-batch coaching for Classes 8 to 12 in Anna Nagar.", highlights: ["Free demo class", "Maximum 15 students per batch", "Classroom and online"], navServices: "Courses", name: "BrightPath Academy", logo: "cap", tag: "Anna Nagar, Chennai", hero: "center", heroIcon: "cap", phone: PHONE,
   headline: "Small batches. Strong basics. Better marks.",
   sub: "Coaching for Classes 8 to 12 with experienced teachers, weekly tests and doubt-clearing sessions. Attend a free demo class before you decide.",
@@ -114,6 +117,7 @@ const stayTheme = themeStyle({
   fontD: stayD.style.fontFamily, fontB: stayB.style.fontFamily,
 });
 const stay: ServiceConfig = {
+  photos: { dir: "homestay", files: ["a"], alt: ["Sea-view room with a cane sofa and ocean beyond the balcony"] },
   ctaTitle: "Your sea-view room is waiting.", blurb: "A family-run homestay two minutes from Varkala beach.", highlights: ["Breakfast included", "Free parking", "Free cancellation up to 5 days before"], heroFact: ["Rooms from", "₹2,800 / night"], navServices: "Rooms", name: "Coastline Homestay", logo: "bed", tag: "Varkala, Kerala", hero: "split", heroIcon: "bed", phone: PHONE,
   headline: "Wake up two minutes from the beach.",
   sub: "A family-run homestay with sea-view rooms, home-cooked Kerala breakfast and hosts who help you plan your stay. Book direct for the best rate.",
@@ -144,6 +148,7 @@ const photoTheme = themeStyle({
   fontD: photoD.style.fontFamily, fontB: photoB.style.fontFamily,
 });
 const photo: ServiceConfig = {
+  photos: { dir: "photographer", files: ["a", "b", "c", "d"], alt: ["Bride and groom in traditional wedding wear at dusk", "Couple portrait in warm light", "Bride in a candle-lit evening setting", "Close-up wedding portrait with flowers"] },
   bodyNumerals: true, ctaTitle: "Let us tell your story.", blurb: "Wedding and portrait photography across India.", highlights: ["Private online gallery", "Edited photos in 3 weeks", "We travel across India"], navServices: "Packages", name: "Lightframe Studio", logo: "camera", tag: "Weddings and portraits · Jaipur", hero: "center", heroIcon: "camera", phone: PHONE,
   headline: "Photographs you will want to look at for years.",
   sub: "Candid wedding stories, relaxed portraits and honest family sessions. We travel across India.",
@@ -177,6 +182,7 @@ const realTheme = themeStyle({
   fontD: realD.style.fontFamily, fontB: realB.style.fontFamily,
 });
 const real: ServiceConfig = {
+  photos: { dir: "realty", files: ["a", "b"], alt: ["Apartment blocks under a blue sky", "Modern apartment building with balconies"] },
   ctaTitle: "Find the right home with the right people.", blurb: "Verified properties and honest advice in Gurugram.", highlights: ["Verified listings only", "No hidden brokerage", "Site visits on any day"], navServices: "Services", name: "Keystone Realty", logo: "building", tag: "Sector 56, Gurugram", hero: "band", heroIcon: "building", phone: PHONE,
   headline: "Buy, sell or rent with people you can trust.",
   sub: "Verified listings, clear paperwork and honest advice. We handle site visits, negotiation and registration from start to finish.",
@@ -204,6 +210,7 @@ const clinicTheme = themeStyle({
   fontD: clinicD.style.fontFamily, fontB: clinicB.style.fontFamily,
 });
 const clinic: ServiceConfig = {
+  photos: { dir: "clinic", files: ["a", "b", "c"], alt: ["Doctor examining a young patient", "Doctor consulting with a family", "Doctor listening to a child with a stethoscope"] },
   ctaTitle: "Your family's health, in good hands.", blurb: "Trusted family healthcare in Pattom, Thiruvananthapuram.", highlights: ["Same-day appointments", "Cashless insurance accepted", "Lab tests on site"], heroFact: ["Next available", "Today, 6:00 PM"], name: "CareWell Family Clinic", logo: "heart", tag: "Pattom, Thiruvananthapuram", hero: "split", heroIcon: "heart", phone: PHONE,
   headline: "Caring doctors for every member of your family.",
   sub: "General medicine, child care, women's health and diabetes care under one roof. Short waits, clear explanations and fair fees.",
@@ -230,6 +237,7 @@ const pgTheme = themeStyle({
   fontD: pgD.style.fontFamily, fontB: pgD.style.fontFamily,
 });
 const pg: ServiceConfig = {
+  photos: { dir: "pg", files: ["a", "b"], alt: ["Bright shared room with wooden bunk beds", "Guest arriving at a hostel room with bunk beds"] },
   navServices: "Rooms", name: "Nest PG & Hostel", logo: "home", tag: "Koramangala, Bengaluru", hero: "split", heroIcon: "home", heroFact: ["Beds available", "6 this week"], phone: PHONE,
   headline: "A safe, comfortable home away from home.",
   sub: "Fully furnished rooms with meals, WiFi and housekeeping, close to tech parks and colleges. Pay monthly with a simple, refundable deposit.",

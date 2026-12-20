@@ -42,6 +42,8 @@ export type ServiceConfig = {
   /** Uppercase condensed headline for the band hero (gym style). */
   upper?: boolean;
   navServices?: string;
+  /** Photo folder under /photos and file names: first is the hero, the rest form a gallery strip. */
+  photos?: { dir: string; files: string[]; alt: string[] };
 };
 
 const H2 = "lp-display max-w-2xl text-balance text-3xl leading-[1.1] tracking-tight sm:text-5xl";
@@ -49,6 +51,8 @@ const H2 = "lp-display max-w-2xl text-balance text-3xl leading-[1.1] tracking-ti
 /** One carefully-structured landing page, themed and written per business. */
 export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSProperties }) {
   const c = cfg;
+  const ph = c.photos;
+  const src = (i: number) => `/photos/${ph!.dir}/${ph!.files[i]}.jpg`;
   const num: CSSProperties | undefined = c.bodyNumerals ? { fontFamily: "var(--font-b)" } : undefined;
   return (
     <div className="lp min-h-screen pb-16 md:pb-0" style={style}>
@@ -82,9 +86,14 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
               <div className="lp-soft lp-grain relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-3xl">
                 <span aria-hidden className="absolute -right-16 top-28 h-56 w-56 rounded-full border border-[color:var(--accent)] opacity-25" />
                 <span aria-hidden className="absolute -left-10 bottom-24 h-36 w-36 rounded-full border border-[color:var(--accent)] opacity-25" />
-                <div className="lp-accent-bg absolute inset-x-[13%] bottom-0 top-[9%] grid place-items-center rounded-t-[999px]">
-                  <Icon name={c.heroIcon} className="h-28 w-28 opacity-95 sm:h-36 sm:w-36" />
-                </div>
+                {ph ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={src(0)} alt={ph.alt[0]} className="absolute inset-x-[8%] bottom-0 top-[6%] h-[94%] w-[84%] rounded-t-[999px] object-cover" />
+                ) : (
+                  <div className="lp-accent-bg absolute inset-x-[13%] bottom-0 top-[9%] grid place-items-center rounded-t-[999px]">
+                    <Icon name={c.heroIcon} className="h-28 w-28 opacity-95 sm:h-36 sm:w-36" />
+                  </div>
+                )}
               </div>
               <div className="lp-line lp-r absolute -left-2 bottom-10 border bg-[var(--bg)] p-4 shadow-xl sm:-left-6"><Stars /><p className="mt-1.5 text-xs font-medium">Loved by local customers</p></div>
               {c.heroFact && <div className="lp-line lp-r absolute -right-2 top-14 border bg-[var(--bg)] p-4 shadow-xl sm:-right-6"><p className="lp-muted text-xs">{c.heroFact[0]}</p><p className="mt-0.5 font-semibold">{c.heroFact[1]}</p></div>}
@@ -102,6 +111,10 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
             <h1 className="lp-display mx-auto mt-6 max-w-4xl text-[2.7rem] leading-[1.03] tracking-tight text-balance sm:text-7xl">{c.headline}</h1>
             <p className="lp-muted mx-auto mt-6 max-w-xl text-lg leading-relaxed">{c.sub}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3"><a href="#book" className="lp-btn">{c.cta}</a><a href="#services" className="lp-btn-ghost">{c.servicesTitle}</a></div>
+            {ph && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={src(0)} alt={ph.alt[0]} className="lp-r mx-auto mt-12 aspect-[16/9] w-full max-w-4xl object-cover shadow-2xl sm:aspect-[2/1]" />
+            )}
             <dl className="lp-line mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t pt-8">
               {c.stats.map(([v, l]) => <div key={l}><dd className="lp-display text-2xl sm:text-4xl" style={num}>{v}</dd><dt className="lp-muted mt-0.5 text-xs sm:text-sm">{l}</dt></div>)}
             </dl>
@@ -111,6 +124,10 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
 
       {c.hero === "band" && (
         <section id="top" className="lp-dark relative overflow-hidden">
+          {ph && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={src(0)} alt={ph.alt[0]} className="absolute inset-0 h-full w-full object-cover opacity-35" />
+          )}
           <span aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-current opacity-10" />
           <span aria-hidden className="absolute -right-8 -top-8 h-64 w-64 rounded-full border border-current opacity-10" />
           <Wrap className="relative grid items-end gap-12 py-16 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
@@ -132,6 +149,21 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
           {c.highlights.map((h) => <span key={h} className="flex items-center gap-2"><Icon name="check" className="lp-accent h-4 w-4" />{h}</span>)}
         </Wrap>
       </div>
+
+      {ph && ph.files.length > 1 && (
+        <section aria-label="Gallery" className="pt-16 sm:pt-24">
+          <Wrap>
+            <ul className={`grid gap-3 sm:gap-4 ${ph.files.length === 2 ? "grid-cols-2" : ph.files.length === 3 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-4"}`}>
+              {ph.files.slice(1).map((_, i) => (
+                <li key={i} className={`overflow-hidden ${i === 0 && ph.files.length === 4 ? "col-span-2 sm:col-span-2" : ""}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src(i + 1)} alt={ph.alt[i + 1] ?? ""} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover sm:aspect-[3/2]" />
+                </li>
+              ))}
+            </ul>
+          </Wrap>
+        </section>
+      )}
 
       <section id="services" className="py-16 sm:py-24">
         <Wrap>

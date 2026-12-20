@@ -60,11 +60,25 @@ export function DentalLanding() {
           <div className="relative mx-auto w-full max-w-md">
             <div className="lp-soft lp-grain relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px]">
               <span aria-hidden className="absolute -right-16 top-28 h-56 w-56 rounded-full border border-[color:var(--accent)] opacity-25" />
-              <div className="lp-accent-bg absolute inset-x-[13%] bottom-0 top-[9%] grid place-items-center rounded-t-[999px]"><Icon name="tooth" className="h-32 w-32 opacity-95" /></div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/photos/dental/a.jpg" alt="Modern, bright treatment room with a dental chair" className="absolute inset-x-[8%] bottom-0 top-[6%] h-[94%] w-[84%] rounded-t-[999px] object-cover" />
             </div>
             <div className="lp-line absolute -left-3 bottom-10 rounded-xl border bg-white p-4 shadow-lg sm:-left-8"><p className="lp-muted text-xs">Next free slot</p><p className="font-semibold">Today, 4:30 PM</p></div>
             <div className="lp-line absolute -right-2 top-16 rounded-xl border bg-white p-4 shadow-lg sm:-right-6"><Stars /><p className="mt-1 text-xs font-medium">Rated by 640 patients</p></div>
           </div>
+        </Wrap>
+      </section>
+
+      <section aria-label="The clinic" className="pt-4 sm:pt-10">
+        <Wrap>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+            {[["b", "Dental chair beside a window"], ["c", "Treatment room with an X-ray display"]].map(([f, a]) => (
+              <li key={f} className="overflow-hidden rounded-2xl">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/dental/${f}.jpg`} alt={a} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+              </li>
+            ))}
+          </ul>
         </Wrap>
       </section>
 
