@@ -34,7 +34,7 @@ export function WorkshopLanding() {
       <section id="top" className="relative isolate overflow-hidden py-16 sm:py-28">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/photos/workshop/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[#101012]/85" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#101012]/70" />
         <Wrap className="grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="lp-accent text-sm font-semibold uppercase tracking-[0.25em]">Multi-brand car service · Hyderabad</p>

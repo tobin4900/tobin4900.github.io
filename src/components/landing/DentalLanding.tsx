@@ -44,7 +44,8 @@ export function DentalLanding() {
         </Wrap>
       </header>
 
-      <section id="top">
+      <section id="top" className="relative isolate overflow-hidden">
+        <PhotoBg src="/photos/dental/c.jpg" tint="var(--bg)" opacity={0.8} />
         <Wrap className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-24">
           <div>
             <p className="lp-accent flex items-center gap-2 text-sm font-semibold"><Icon name="pin" className="h-4 w-4" />Indiranagar, Bengaluru</p>

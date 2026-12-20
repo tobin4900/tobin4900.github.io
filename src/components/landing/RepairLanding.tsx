@@ -30,7 +30,7 @@ export function RepairLanding() {
       <section id="top" className="lp-dark relative isolate overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/photos/repair/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[#0b1220]/85" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#0b1220]/70" />
         <Wrap className="grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr] lg:py-24">
           <div>
             <p className="inline-block rounded-full border border-white/25 px-3 py-1 text-xs font-medium text-white/80">Walk in. Walk out in an hour.</p>

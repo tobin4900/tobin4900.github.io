@@ -31,7 +31,8 @@ export function ShopLanding() {
         </Wrap>
       </header>
 
-      <section id="top">
+      <section id="top" className="relative isolate overflow-hidden">
+        <PhotoBg src="/photos/shop/veg.jpg" tint="var(--bg)" opacity={0.8} />
         <Wrap className="grid items-center gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-24">
           <div>
             <p className="lp-accent-bg inline-block rounded-full px-3.5 py-1 text-xs font-bold">Free delivery above ₹300</p>

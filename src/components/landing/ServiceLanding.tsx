@@ -71,7 +71,8 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
       </header>
 
       {c.hero === "split" && (
-        <section id="top" className="relative overflow-hidden">
+        <section id="top" className="relative isolate overflow-hidden">
+          {ph && <PhotoBg src={src(Math.min(1, ph.files.length - 1))} tint="var(--bg)" opacity={0.8} />}
           <Wrap className="grid items-center gap-14 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-24">
             <div>
               <p className="lp-accent flex items-center gap-2 text-sm font-semibold"><Icon name="pin" className="h-4 w-4" />{c.tag}</p>
@@ -103,7 +104,8 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
       )}
 
       {c.hero === "center" && (
-        <section id="top" className="lp-soft lp-grain relative overflow-hidden">
+        <section id="top" className="lp-soft lp-grain relative isolate overflow-hidden">
+          {ph && <PhotoBg src={src(Math.min(1, ph.files.length - 1))} tint="var(--soft)" opacity={0.8} />}
           <span aria-hidden className="absolute -left-24 top-10 h-72 w-72 rounded-full border border-[color:var(--accent)] opacity-20" />
           <span aria-hidden className="absolute -right-20 bottom-0 h-96 w-96 rounded-full border border-[color:var(--accent)] opacity-20" />
           <Wrap className="relative z-[2] py-16 text-center sm:py-28">
@@ -126,7 +128,7 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
         <section id="top" className="lp-dark relative overflow-hidden">
           {ph && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={src(0)} alt={ph.alt[0]} className="absolute inset-0 h-full w-full object-cover opacity-35" />
+            <img src={src(0)} alt={ph.alt[0]} className="absolute inset-0 h-full w-full object-cover opacity-50" />
           )}
           <span aria-hidden className="absolute -right-24 -top-24 h-96 w-96 rounded-full border border-current opacity-10" />
           <span aria-hidden className="absolute -right-8 -top-8 h-64 w-64 rounded-full border border-current opacity-10" />
