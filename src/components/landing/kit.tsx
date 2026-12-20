@@ -169,3 +169,14 @@ export function SiteFooter({ name, blurb, address, phone, hours, soft = false }:
     </footer>
   );
 }
+
+/** Full-bleed photo behind a section, tinted with the page's dark colour so text stays readable. */
+export function PhotoBg({ src, tint = "var(--dark)", opacity = 0.86 }: { src: string; tint?: string; opacity?: number }) {
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: tint, opacity }} />
+    </>
+  );
+}

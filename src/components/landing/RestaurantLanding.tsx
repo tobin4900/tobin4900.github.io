@@ -1,6 +1,6 @@
 import { Playfair_Display, Inter } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { CtaBand, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { CtaBand, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const d = Playfair_Display({ subsets: ["latin"], display: "swap" });
@@ -96,7 +96,8 @@ export function RestaurantLanding() {
         </Wrap>
       </section>
 
-      <section id="reserve" className="lp-soft py-16 sm:py-24">
+      <section id="reserve" className="lp-soft py-16 sm:py-24 relative isolate overflow-hidden">
+        <PhotoBg src="/photos/restaurant/b.jpg" tint="var(--bg)" opacity={0.93} />
         <Wrap className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="lp-display text-4xl leading-tight sm:text-5xl">Reserve a table.</h2>

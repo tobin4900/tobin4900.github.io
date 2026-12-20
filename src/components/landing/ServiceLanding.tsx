@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { BookingForm, type FormField } from "./BookingForm";
-import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Visit, Wrap, type IconName } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Visit, Wrap, type IconName, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 export type ServiceConfig = {
@@ -202,7 +202,8 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
         </section>
       )}
 
-      <section id="why" className="lp-dark py-16 sm:py-20">
+      <section id="why" className="lp-dark py-16 sm:py-20 relative isolate overflow-hidden">
+        {ph && <PhotoBg src={src(Math.min(1, ph.files.length - 1))} />}
         <Wrap className="grid gap-10 md:grid-cols-3">
           {c.why.map(([i, t, x]) => (
             <div key={t}><span className="grid h-12 w-12 place-items-center rounded-full border border-current/30"><Icon name={i} className="h-6 w-6" /></span><h3 className="mt-5 text-xl font-semibold">{t}</h3><p className="mt-2 leading-relaxed opacity-75">{x}</p></div>

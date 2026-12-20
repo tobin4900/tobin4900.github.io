@@ -1,6 +1,6 @@
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Visit, Wrap, themeStyle } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Visit, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const d = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
@@ -136,7 +136,8 @@ export function InteriorLanding() {
       </section>
 
       {/* Process */}
-      <section id="process" className="lp-dark py-16 sm:py-24">
+      <section id="process" className="lp-dark py-16 sm:py-24 relative isolate overflow-hidden">
+        <PhotoBg src="/photos/interior/p4.jpg" opacity={0.9} />
         <Wrap>
           <h2 className="lp-display text-4xl font-medium sm:text-6xl">How we work</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-4">

@@ -92,7 +92,7 @@ export function WorkshopLanding() {
         </Wrap>
       </section>
 
-      <section id="book" className="lp-dark py-16 sm:py-24">
+      <section id="book" className="lp-dark py-16 sm:py-24 relative isolate overflow-hidden">
         <Wrap className="grid gap-12 lg:grid-cols-2">
           <div>
             <h2 className="lp-display text-5xl font-bold uppercase leading-none sm:text-7xl">Book your slot</h2>

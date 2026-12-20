@@ -1,5 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const f = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
@@ -73,7 +73,8 @@ export function ShopLanding() {
         </Wrap>
       </section>
 
-      <section id="how" className="lp-dark py-16 sm:py-24">
+      <section id="how" className="lp-dark py-16 sm:py-24 relative isolate overflow-hidden">
+        <PhotoBg src="/photos/shop/a.jpg" opacity={0.88} />
         <Wrap>
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Order in three steps</h2>
           <ol className="mt-12 grid gap-8 md:grid-cols-3">

@@ -1,6 +1,6 @@
 import { Fraunces, DM_Sans } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { CallLinks, CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Wrap, themeStyle } from "./kit";
+import { CallLinks, CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const d = Fraunces({ subsets: ["latin"], display: "swap" });
@@ -111,7 +111,8 @@ export function DentalLanding() {
         </Wrap>
       </section>
 
-      <section className="lp-dark py-16 sm:py-20">
+      <section className="lp-dark py-16 sm:py-20 relative isolate overflow-hidden">
+        <PhotoBg src="/photos/dental/c.jpg" />
         <Wrap className="grid gap-10 md:grid-cols-3">
           {([["shield", "Sterilised, every time", "Hospital-grade sterilisation and single-use items for every patient."], ["clock", "No long waits", "Appointments run on time. Walk-ins are seen when a slot opens."], ["calendar", "Reminders on WhatsApp", "We remind you before each visit so you never miss one."]] as const).map(([i, t, x]) => (
             <div key={t}><Icon name={i} className="h-7 w-7 opacity-80" /><h3 className="mt-4 text-xl font-semibold">{t}</h3><p className="mt-2 opacity-75">{x}</p></div>
