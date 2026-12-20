@@ -1,6 +1,7 @@
 import { Fraunces, DM_Sans } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { CallLinks, Faq, Icon, Ribbon, Stars, Wrap, themeStyle } from "./kit";
+import { CallLinks, CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Wrap, themeStyle } from "./kit";
+import { RevealAll } from "./RevealAll";
 
 const d = Fraunces({ subsets: ["latin"], display: "swap" });
 const b = DM_Sans({ subsets: ["latin"], display: "swap" });
@@ -11,7 +12,7 @@ const theme = themeStyle({
   fontD: d.style.fontFamily, fontB: b.style.fontFamily,
 });
 
-const PHONE = "+91 90000 00000";
+const PHONE = "+91 98XXX XXXXX";
 const services = [
   ["Check-up and cleaning", "Thorough exam, scaling and polish.", "₹500"],
   ["Teeth whitening", "Up to 8 shades brighter in one visit.", "₹4,500"],
@@ -33,7 +34,7 @@ const quotes = [
 
 export function DentalLanding() {
   return (
-    <div className="lp min-h-screen" style={theme}>
+    <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
       <header className="lp-line sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
         <Wrap className="flex h-16 items-center justify-between">
@@ -57,8 +58,9 @@ export function DentalLanding() {
             </dl>
           </div>
           <div className="relative mx-auto w-full max-w-md">
-            <div className="lp-soft grid aspect-[4/5] place-items-center rounded-t-[999px] rounded-b-[28px]">
-              <Icon name="tooth" className="lp-accent h-40 w-40 opacity-90" />
+            <div className="lp-soft lp-grain relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[28px]">
+              <span aria-hidden className="absolute -right-16 top-28 h-56 w-56 rounded-full border border-[color:var(--accent)] opacity-25" />
+              <div className="lp-accent-bg absolute inset-x-[13%] bottom-0 top-[9%] grid place-items-center rounded-t-[999px]"><Icon name="tooth" className="h-32 w-32 opacity-95" /></div>
             </div>
             <div className="lp-line absolute -left-3 bottom-10 rounded-xl border bg-white p-4 shadow-lg sm:-left-8"><p className="lp-muted text-xs">Next free slot</p><p className="font-semibold">Today, 4:30 PM</p></div>
             <div className="lp-line absolute -right-2 top-16 rounded-xl border bg-white p-4 shadow-lg sm:-right-6"><Stars /><p className="mt-1 text-xs font-medium">Rated by 640 patients</p></div>
@@ -85,10 +87,9 @@ export function DentalLanding() {
           <h2 className="lp-display max-w-xl text-4xl leading-tight sm:text-5xl">Meet your dentists.</h2>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
             {doctors.map(([n, s, e]) => (
-              <li key={n}>
-                <div className="lp-soft lp-r grid aspect-[4/3] place-items-center"><span className="lp-display lp-accent text-6xl">{n.split(" ")[1][0]}</span></div>
-                <h3 className="mt-4 text-lg font-semibold">{n}</h3>
-                <p className="lp-muted text-sm">{s} · {e}</p>
+              <li key={n} className="lp-line lp-r flex items-center gap-4 border p-5 md:flex-col md:items-start md:gap-0">
+                <span className="lp-soft lp-accent lp-display grid h-14 w-14 shrink-0 place-items-center rounded-full text-2xl md:h-16 md:w-16">{n.split(" ")[1][0]}</span>
+                <div className="md:mt-4"><h3 className="text-lg font-semibold">{n}</h3><p className="lp-muted text-sm">{s} · {e}</p></div>
               </li>
             ))}
           </ul>
@@ -150,7 +151,10 @@ export function DentalLanding() {
         </Wrap>
       </section>
 
-      <footer className="lp-dark py-10 text-sm"><Wrap className="flex flex-col justify-between gap-2 sm:flex-row"><p>© SmileCare Dental Clinic</p><p className="opacity-70">{PHONE} · 12, 100 Feet Road, Indiranagar, Bengaluru</p></Wrap></footer>
+      <CtaBand title="Your healthiest smile starts with one visit." sub="Book a check-up this week. Clear prices and no waiting." cta="Book appointment" href="#book" phone="+91 98XXX XXXXX" />
+      <SiteFooter name="SmileCare Dental Clinic" blurb="Gentle, modern dentistry for the whole family in Indiranagar, Bengaluru." address="12, 100 Feet Road, Indiranagar, Bengaluru 560038" phone="+91 98XXX XXXXX" hours={[["Monday to Saturday", "10 AM to 7 PM"], ["Sunday", "Closed"]]} />
+      <RevealAll />
+      <MobileBar label="Book appointment" href="#book" callHref="#book" />
     </div>
   );
 }

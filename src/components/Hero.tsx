@@ -23,10 +23,11 @@ export function Hero() {
         </div>
 
         <aside aria-label="Pricing" className="border-t-2 border-fg pt-5 lg:pb-2">
-          <p className="text-sm text-muted">Websites starting from</p>
+          <p className="text-sm text-muted">Websites starting as low as</p>
           <p className="font-display text-7xl leading-none tracking-tight sm:text-8xl">{site.startingPrice}</p>
+          <p className="mt-3 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">Price is negotiable</p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            The price is negotiable. Tell me your budget and what you need, and we will find a version that fits.
+            Tight budget? Tell me what you can spend and what you need, and we will find a version that fits.
           </p>
           <a href={telUrl} className="mt-5 inline-block text-sm font-medium underline underline-offset-4">
             Call {site.whatsappDisplay}

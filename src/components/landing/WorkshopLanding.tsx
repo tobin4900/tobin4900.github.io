@@ -1,6 +1,7 @@
 import { Barlow_Condensed, Barlow } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { Faq, Icon, Ribbon, Wrap, themeStyle } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { RevealAll } from "./RevealAll";
 
 const d = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
 const b = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
@@ -20,7 +21,7 @@ const checks = ["Engine oil and filter", "Brake pads and discs", "Battery health
 
 export function WorkshopLanding() {
   return (
-    <div className="lp min-h-screen" style={theme}>
+    <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
       <header className="lp-line sticky top-0 z-30 border-b bg-[#17171a]/95 backdrop-blur">
         <Wrap className="flex h-16 items-center justify-between">
@@ -36,7 +37,7 @@ export function WorkshopLanding() {
             <p className="lp-accent text-sm font-semibold uppercase tracking-[0.25em]">Multi-brand car service · Hyderabad</p>
             <h1 className="lp-display mt-4 text-6xl font-bold uppercase leading-[0.92] sm:text-9xl">Service done right. First time.</h1>
             <p className="lp-muted mt-6 max-w-xl text-lg">Trained mechanics, fixed prices and a photo update at every step. Book online and drop your car off on your schedule.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="#book" className="lp-btn uppercase tracking-wider">Book a slot</a><a href="tel:+919000000003" className="lp-btn-ghost !border-white/40 !text-white"><Icon name="phone" className="h-4 w-4" />+91 90000 00003</a></div>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#book" className="lp-btn uppercase tracking-wider">Book a slot</a><a href="#book" className="lp-btn-ghost !border-white/40 !text-white"><Icon name="phone" className="h-4 w-4" />+91 98XXX XXXXX</a></div>
           </div>
           <ul className="lp-line border-t">
             {[["12,000+", "Cars serviced"], ["4.8 / 5", "Customer rating"], ["6 months", "Warranty on repairs"]].map(([v, l]) => (
@@ -104,7 +105,10 @@ export function WorkshopLanding() {
           ]} />
         </Wrap>
       </section>
-      <footer className="lp-line border-t py-8 text-sm"><Wrap className="flex justify-between"><p>© Metro Auto Workshop</p><p className="lp-muted">Industrial Area, Hyderabad</p></Wrap></footer>
+      <CtaBand title="Keep your car running right." sub="Book a slot online. Free pickup within 5 km." cta="Book your slot" href="#book" phone="+91 98XXX XXXXX" />
+      <SiteFooter name="Metro Auto Workshop" blurb="Honest multi-brand car service with fixed prices." address="Plot 8, Industrial Area, Hyderabad" phone="+91 98XXX XXXXX" hours={[["Monday to Saturday", "8 AM to 7 PM"]]} soft />
+      <RevealAll />
+      <MobileBar label="Book service" href="#book" callHref="#book" />
     </div>
   );
 }

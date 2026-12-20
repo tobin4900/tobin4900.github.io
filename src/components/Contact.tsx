@@ -23,7 +23,7 @@ export function Contact() {
               <li key={p.key}><a href={p.href} target="_blank" rel="noopener noreferrer" className={row}><span>{p.label}</span><span aria-hidden>→</span></a></li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-muted">Websites start from {site.startingPrice}, and the price is negotiable.</p>
+          <p className="mt-6 text-sm text-muted">Websites start as low as {site.startingPrice}, and the price is negotiable. Do not let budget stop you from asking.</p>
         </div>
         <EnquiryForm />
       </div>

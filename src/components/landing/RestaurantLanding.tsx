@@ -1,6 +1,7 @@
 import { Playfair_Display, Inter } from "next/font/google";
 import { BookingForm } from "./BookingForm";
-import { Icon, Ribbon, Wrap, themeStyle } from "./kit";
+import { CtaBand, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { RevealAll } from "./RevealAll";
 
 const d = Playfair_Display({ subsets: ["latin"], display: "swap" });
 const b = Inter({ subsets: ["latin"], display: "swap" });
@@ -19,7 +20,7 @@ const menu: [string, [string, string, string][]][] = [
 
 export function RestaurantLanding() {
   return (
-    <div className="lp min-h-screen" style={theme}>
+    <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
       <header className="absolute inset-x-0 z-20">
         <Wrap className="flex h-20 items-center justify-between">
@@ -93,12 +94,15 @@ export function RestaurantLanding() {
 
       <section id="visit" className="py-16 sm:py-20">
         <Wrap className="grid gap-10 md:grid-cols-3">
-          {([["pin", "Find us", "21, 5th Block, Koramangala, Bengaluru 560095"], ["clock", "Open daily", "Lunch 12 to 3:30 PM · Dinner 7 to 11 PM"], ["phone", "Call", "+91 90000 00001"]] as const).map(([i, t, x]) => (
+          {([["pin", "Find us", "21, 5th Block, Koramangala, Bengaluru 560095"], ["clock", "Open daily", "Lunch 12 to 3:30 PM · Dinner 7 to 11 PM"], ["phone", "Call", "+91 98XXX XXXXX"]] as const).map(([i, t, x]) => (
             <div key={t}><Icon name={i} className="lp-accent h-6 w-6" /><h3 className="lp-display mt-3 text-2xl">{t}</h3><p className="lp-muted mt-1">{x}</p></div>
           ))}
         </Wrap>
       </section>
-      <footer className="lp-dark py-8 text-sm"><Wrap className="flex justify-between"><p>© Spice Route</p><p className="opacity-60">Koramangala, Bengaluru</p></Wrap></footer>
+      <CtaBand title="Come hungry. Leave happy." sub="Reserve your table for lunch or dinner, any day of the week." cta="Reserve a table" href="#reserve" phone="+91 98XXX XXXXX" />
+      <SiteFooter name="Spice Route" blurb="Recipes from every corner of India, slow-cooked and served warm." address="21, 5th Block, Koramangala, Bengaluru 560095" phone="+91 98XXX XXXXX" hours={[["Lunch", "12 to 3:30 PM"], ["Dinner", "7 to 11 PM"]]} />
+      <RevealAll />
+      <MobileBar label="Reserve a table" href="#reserve" callHref="#visit" />
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import { Space_Grotesk, Inter } from "next/font/google";
 import { BookingForm } from "./BookingForm";
 import { RepairPriceChecker } from "./RepairPriceChecker";
-import { Faq, Icon, Ribbon, Wrap, themeStyle } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { RevealAll } from "./RevealAll";
 
 const d = Space_Grotesk({ subsets: ["latin"], display: "swap" });
 const b = Inter({ subsets: ["latin"], display: "swap" });
@@ -16,13 +17,13 @@ const brands = ["Apple", "Samsung", "OnePlus", "Xiaomi", "Realme", "Vivo", "Oppo
 
 export function RepairLanding() {
   return (
-    <div className="lp min-h-screen" style={theme}>
+    <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
       <header className="lp-line sticky top-0 z-30 border-b bg-white/95 backdrop-blur">
         <Wrap className="flex h-16 items-center justify-between">
           <a href="#top" className="lp-display flex items-center gap-2 text-xl font-bold"><Icon name="device" className="lp-accent h-6 w-6" />QuickFix</a>
           <nav className="hidden gap-8 text-sm font-medium md:flex" aria-label="Page"><a href="#price">Prices</a><a href="#how">How it works</a><a href="#why">Why us</a><a href="#faq">FAQ</a></nav>
-          <a href="tel:+919000000002" className="lp-btn !px-4 !py-2.5 text-sm"><Icon name="phone" className="h-4 w-4" />Call now</a>
+          <a href="#book" className="lp-btn !px-4 !py-2.5 text-sm"><Icon name="phone" className="h-4 w-4" />Call now</a>
         </Wrap>
       </header>
 
@@ -77,7 +78,7 @@ export function RepairLanding() {
             <ul className="mt-8 space-y-4">
               <li className="flex gap-3"><Icon name="pin" className="lp-accent mt-0.5 h-5 w-5" />Shop 14, City Mall Road, Pune 411001</li>
               <li className="flex gap-3"><Icon name="clock" className="lp-accent mt-0.5 h-5 w-5" />Every day, 10 AM to 9 PM</li>
-              <li className="flex gap-3"><Icon name="phone" className="lp-accent mt-0.5 h-5 w-5" />+91 90000 00002</li>
+              <li className="flex gap-3"><Icon name="phone" className="lp-accent mt-0.5 h-5 w-5" />+91 98XXX XXXXX</li>
             </ul>
           </div>
           <BookingForm cta="Book my repair" success="We have noted your repair. See you soon." fields={[
@@ -100,7 +101,10 @@ export function RepairLanding() {
           ]} />
         </Wrap>
       </section>
-      <footer className="lp-dark py-8 text-sm"><Wrap className="flex justify-between"><p>© QuickFix Mobiles</p><p className="opacity-60">City Mall Road, Pune</p></Wrap></footer>
+      <CtaBand title="Get your phone fixed today." sub="Walk in or book a slot. Free diagnosis, no fix no charge." cta="Book my repair" href="#visit" phone="+91 98XXX XXXXX" />
+      <SiteFooter name="QuickFix Mobiles" blurb="Fast, honest mobile repairs with a 90-day warranty." address="Shop 14, City Mall Road, Pune 411001" phone="+91 98XXX XXXXX" hours={[["Every day", "10 AM to 9 PM"]]} />
+      <RevealAll />
+      <MobileBar label="Book repair" href="#visit" />
     </div>
   );
 }

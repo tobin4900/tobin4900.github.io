@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Faq, Icon, Ribbon, Wrap, themeStyle } from "./kit";
+import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle } from "./kit";
+import { RevealAll } from "./RevealAll";
 
 const f = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
 
@@ -9,7 +10,7 @@ const theme = themeStyle({
   fontD: f.style.fontFamily, fontB: f.style.fontFamily,
 });
 
-const WA = "https://wa.me/919000000004?text=" + encodeURIComponent("Hi Fresh Basket, I would like to order:");
+const WA = "#how";
 const cats = [["Vegetables", "Daily from the farm market", "#d7e8b5"], ["Fruits", "Seasonal and imported", "#f6dcae"], ["Dairy and eggs", "Milk, paneer, curd", "#dfe9f2"], ["Staples", "Rice, dal, oil, atta", "#eadfc8"]];
 const prods = [["Tomatoes", "1 kg", "40"], ["Bananas", "1 dozen", "60"], ["Full cream milk", "500 ml", "34"], ["Basmati rice", "5 kg", "520"], ["Paneer", "200 g", "95"], ["Toor dal", "1 kg", "165"]];
 const steps: ["chat" | "bag" | "truck", string, string][] = [
@@ -20,7 +21,7 @@ const steps: ["chat" | "bag" | "truck", string, string][] = [
 
 export function ShopLanding() {
   return (
-    <div className="lp min-h-screen" style={theme}>
+    <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
       <header className="lp-line sticky top-0 z-30 border-b bg-[#f3f6e9]/95 backdrop-blur">
         <Wrap className="flex h-16 items-center justify-between">
@@ -79,13 +80,16 @@ export function ShopLanding() {
           <div>
             <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">We deliver within 5 km.</h2>
             <p className="lp-muted mt-4 text-lg">Jayanagar, JP Nagar, BTM Layout, Basavanagudi and Banashankari.</p>
-            <ul className="mt-8 space-y-3 font-medium"><li className="flex gap-3"><Icon name="pin" className="lp-accent h-5 w-5" />42, 4th Block, Jayanagar, Bengaluru</li><li className="flex gap-3"><Icon name="phone" className="lp-accent h-5 w-5" />+91 90000 00004</li></ul>
+            <ul className="mt-8 space-y-3 font-medium"><li className="flex gap-3"><Icon name="pin" className="lp-accent h-5 w-5" />42, 4th Block, Jayanagar, Bengaluru</li><li className="flex gap-3"><Icon name="phone" className="lp-accent h-5 w-5" />+91 98XXX XXXXX</li></ul>
             <a href={WA} className="lp-btn mt-8">Start an order</a>
           </div>
           <Faq items={[["What is the minimum order?", "There is no minimum. Orders above ₹300 get free delivery, otherwise it is ₹30."], ["Can I pay on delivery?", "Yes. UPI, card and cash are all accepted."], ["What if something is not fresh?", "Tell us and we will replace it or refund it, no questions asked."]]} />
         </Wrap>
       </section>
-      <footer className="lp-dark py-8 text-sm"><Wrap className="flex justify-between"><p>© Fresh Basket</p><p className="opacity-60">Jayanagar, Bengaluru</p></Wrap></footer>
+      <CtaBand title="Fresh groceries, one message away." sub="Free delivery on orders above ₹300." cta="Order now" href="#how" phone="+91 98XXX XXXXX" />
+      <SiteFooter name="Fresh Basket" blurb="Your neighbourhood grocery store, delivered in 45 minutes." address="42, 4th Block, Jayanagar, Bengaluru" phone="+91 98XXX XXXXX" hours={[["Every day", "7 AM to 10 PM"]]} />
+      <RevealAll />
+      <MobileBar label="Order" href="#how" callHref="#area" />
     </div>
   );
 }

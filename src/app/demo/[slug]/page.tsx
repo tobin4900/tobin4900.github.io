@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { demos } from "@/lib/demos";
+import { PgLanding, ClinicLanding, CoachingLanding, GymLanding, HomestayLanding, PhotographerLanding, RealEstateLanding, SalonLanding } from "@/components/landing/MoreLandings";
 import { DentalLanding } from "@/components/landing/DentalLanding";
 import { InteriorLanding } from "@/components/landing/InteriorLanding";
 import { RepairLanding } from "@/components/landing/RepairLanding";
@@ -15,6 +16,14 @@ const pages: Record<string, React.ComponentType> = {
   "urban-nest-interiors": InteriorLanding,
   "metro-auto-workshop": WorkshopLanding,
   "fresh-basket-store": ShopLanding,
+  "aura-salon-spa": SalonLanding,
+  "ironcore-fitness-gym": GymLanding,
+  "brightpath-coaching": CoachingLanding,
+  "coastline-homestay": HomestayLanding,
+  "lightframe-photography": PhotographerLanding,
+  "keystone-realty": RealEstateLanding,
+  "carewell-family-clinic": ClinicLanding,
+  "nest-pg-hostel": PgLanding,
 };
 
 type Props = { params: Promise<{ slug: string }> };

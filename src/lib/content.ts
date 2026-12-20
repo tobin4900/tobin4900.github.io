@@ -12,7 +12,14 @@ export const businessTypes = [
   "Interior designer",
   "Workshop or garage",
   "Shop or store",
-  "Salon or gym",
+  "Salon or spa",
+  "Gym or fitness studio",
+  "Coaching or tuition",
+  "Hotel or homestay",
+  "Photographer",
+  "Real estate",
+  "PG or hostel",
+  "Doctor or clinic",
 ];
 export const OTHER = "Other (write your own)";
 

@@ -22,9 +22,9 @@ export function Wrap({ children, className = "" }: { children: ReactNode; classN
 export function Ribbon() {
   return (
     <div className="bg-[#111] px-4 py-2 text-center text-xs text-white/80">
-      <span>Sample website by Tobin Thomas. The business and its details are fictional.</span>
-      <a href="/#contact" className="ml-3 font-medium text-white underline underline-offset-2">Get one for your business</a>
-      <a href="/" className="ml-3 text-white/60 hover:text-white">Back to portfolio</a>
+      <span>Sample website by Tobin Thomas<span className="hidden sm:inline">. The business and its details are fictional.</span></span>
+      <a href="/#contact" className="ml-3 font-medium text-white underline underline-offset-2">Get one for yours</a>
+      <a href="/" className="ml-3 hidden text-white/60 hover:text-white sm:inline">Back to portfolio</a>
     </div>
   );
 }
@@ -49,9 +49,21 @@ const P: Record<string, ReactNode> = {
   truck: <path d="M3 6h11v10H3zM14 10h4l3 3v3h-7M7 19a1.500 1.500 0 1 0 0-.1M17 19a1.500 1.500 0 1 0 0-.1" />,
   leaf: <path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19c3-5 6-7 10-9" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  scissors: <path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4L8.100 15.900M14.500 14.500L20 20M8.100 8.100L12 12" />,
+  dumbbell: <path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12" />,
+  cap: <path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5" />,
+  bed: <path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.500a1.500 1.500 0 1 0 0-.1" />,
+  camera: <path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />,
+  building: <path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18" />,
+  heart: <path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z" />,
+  sparkle: <path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800zM19 16l.800 2.200L22 19l-2.200.800L19 22l-.800-2.200L16 19l2.200-.800z" />,
+  user: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />,
+  mail: <path d="M3 6h18v12H3zM3 7l9 7 9-7" />,
 };
 
-export function Icon({ name, className = "h-5 w-5" }: { name: keyof typeof P; className?: string }) {
+export type IconName = keyof typeof P;
+
+export function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
       {P[name]}
@@ -85,11 +97,68 @@ export function Faq({ items }: { items: [string, string][] }) {
   );
 }
 
-export function CallLinks({ phone, wa }: { phone: string; wa?: boolean }) {
+/** Sample sites never link to a real phone number, so this scrolls to the contact details instead. */
+export function CallLinks({ phone }: { phone: string }) {
+  return <a href="#book" className="lp-btn-ghost"><Icon name="phone" className="h-4 w-4" />Call {phone}</a>;
+}
+
+/** Sticky call and book bar for phones, as a real local-business site would have. */
+export function MobileBar({ label = "Book now", href = "#book", callHref = "#visit" }: { label?: string; href?: string; callHref?: string }) {
   return (
-    <>
-      <a href={`tel:${phone.replace(/\s/g, "")}`} className="lp-btn-ghost"><Icon name="phone" className="h-4 w-4" />Call {phone}</a>
-      {wa && <a href="#book" className="lp-btn">Enquire</a>}
-    </>
+    <div className="lp-line fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t bg-[var(--bg)] p-2.5 md:hidden">
+      <a href={callHref} className="lp-btn-ghost !px-2 !py-3 text-sm"><Icon name="phone" className="h-4 w-4" />Call</a>
+      <a href={href} className="lp-btn whitespace-nowrap !px-2 !py-3 text-sm">{label}</a>
+    </div>
+  );
+}
+
+/** Address, opening hours and a directions link. */
+export function Visit({ address, hours, phone, id = "visit" }: { address: string; hours: [string, string][]; phone: string; id?: string }) {
+  return (
+    <div id={id} className="lp-line lp-r border p-6 sm:p-8">
+      <h3 className="lp-display text-2xl">Visit us</h3>
+      <p className="mt-4 flex gap-3"><Icon name="pin" className="lp-accent mt-0.5 h-5 w-5 shrink-0" />{address}</p>
+      <p className="mt-3 flex gap-3"><Icon name="phone" className="lp-accent mt-0.5 h-5 w-5 shrink-0" />{phone}</p>
+      <dl className="lp-line mt-5 divide-y divide-[color:var(--line)] border-y text-sm">
+        {hours.map(([d, t]) => <div key={d} className="flex justify-between gap-4 py-2.5"><dt>{d}</dt><dd className="lp-muted text-right">{t}</dd></div>)}
+      </dl>
+      <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`} target="_blank" rel="noopener noreferrer" className="lp-btn-ghost mt-5 w-full">
+        Get directions<span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  );
+}
+
+/** Closing call-to-action band. */
+export function CtaBand({ title, sub, cta, href = "#book", phone }: { title: string; sub: string; cta: string; href?: string; phone: string }) {
+  return (
+    <section className="lp-accent-bg py-14 sm:py-20">
+      <Wrap className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <h2 className="lp-display max-w-xl text-balance text-3xl leading-tight sm:text-5xl">{title}</h2>
+          <p className="mt-3 max-w-md opacity-85">{sub}</p>
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <a href={href} className="lp-r px-7 py-4 text-center font-semibold" style={{ background: "var(--accent-ink)", color: "var(--accent)" }}>{cta}</a>
+          <span className="flex items-center gap-2 font-medium"><Icon name="phone" className="h-5 w-5" />{phone}</span>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/** Full footer: about, contact and opening hours. */
+export function SiteFooter({ name, blurb, address, phone, hours, soft = false }: { name: string; blurb: string; address: string; phone: string; hours: [string, string][]; soft?: boolean }) {
+  return (
+    <footer className={`${soft ? "lp-soft" : "lp-dark"} pb-24 pt-14 text-sm md:pb-10`}>
+      <Wrap>
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div><p className="lp-display text-2xl">{name}</p><p className="mt-3 max-w-sm leading-relaxed opacity-70">{blurb}</p></div>
+          <div><p className="font-semibold">Contact</p><ul className="mt-3 space-y-2 opacity-80"><li>{address}</li><li>{phone}</li></ul></div>
+          <div><p className="font-semibold">Opening hours</p><ul className="mt-3 space-y-2 opacity-80">{hours.map(([d, t]) => <li key={d}>{d}: {t}</li>)}</ul></div>
+        </div>
+        <p className="mt-10 border-t border-current/20 pt-5 opacity-60">© {name}. This is a sample website.</p>
+      </Wrap>
+    </footer>
   );
 }

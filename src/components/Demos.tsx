@@ -6,33 +6,47 @@ export function Demos() {
     <Section id="demos">
       <Heading
         title="See what yours could look like"
-        lead="Six sample websites for different kinds of business. Each opens in its own tab as a complete landing page, so you can scroll through it exactly as your customers would."
+        lead={`${demos.length} sample websites for different kinds of business. Each opens in its own tab as a complete landing page, with services, prices, reviews, a booking form, opening hours and directions, so you can scroll through it exactly as your customers would.`}
       />
-      <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {demos.map((d) => (
           <li key={d.slug}>
-            <a href={`/demo/${d.slug}`} target="_blank" rel="noopener noreferrer" className="group block">
-              <div
-                className="relative aspect-[4/3] overflow-hidden rounded-md border border-border transition-transform duration-300 group-hover:-translate-y-1"
-                style={{ background: d.bg, color: d.ink }}
-              >
-                <div className="flex items-center justify-between px-5 pt-4 text-[10px] uppercase tracking-widest opacity-60">
-                  <span>{d.name}</span>
-                  <span className="flex gap-3"><i className="not-italic">Menu</i><i className="not-italic">Contact</i></span>
+            <a href={`/demo/${d.slug}/`} target="_blank" rel="noopener noreferrer" className="group block">
+              <div className="relative pb-6 pr-6">
+                <div className="overflow-hidden rounded-lg border border-border-strong bg-white shadow-[0_18px_40px_-24px_rgba(28,26,22,0.5)] transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="flex items-center gap-1.5 border-b border-border bg-[#ece8de] px-3 py-2" aria-hidden>
+                    <span className="h-2 w-2 rounded-full bg-[#d9d4c7]" />
+                    <span className="h-2 w-2 rounded-full bg-[#d9d4c7]" />
+                    <span className="h-2 w-2 rounded-full bg-[#d9d4c7]" />
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/previews/${d.slug}.jpg`}
+                    alt={`${d.name} sample website on desktop`}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    className="aspect-[8/5] w-full object-cover object-top"
+                  />
                 </div>
-                <p className={`mt-9 max-w-[16ch] px-5 text-3xl leading-[1.05] sm:text-4xl ${d.serif ? "font-display" : "font-semibold tracking-tight"}`}>
-                  {d.name}
-                </p>
-                <span className="absolute bottom-5 left-5 rounded-full px-4 py-1.5 text-xs font-semibold" style={{ background: d.accent, color: d.onAccent }}>
-                  {d.type === "Car workshop" ? "Book a slot" : "Get in touch"}
-                </span>
+                <div className="absolute bottom-0 right-0 w-[26%] overflow-hidden rounded-xl border-[3px] border-fg bg-white shadow-[0_14px_30px_-12px_rgba(28,26,22,0.6)] transition-transform duration-300 group-hover:-translate-y-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/previews/${d.slug}-m.jpg`}
+                    alt={`${d.name} sample website on a phone`}
+                    width={750}
+                    height={1560}
+                    loading="lazy"
+                    className="aspect-[375/780] w-full object-cover object-top"
+                  />
+                </div>
               </div>
-              <div className="mt-4 flex items-start justify-between gap-4">
+              <div className="mt-3 flex items-start justify-between gap-4">
                 <div>
                   <h3 className="text-lg font-medium">{d.type}</h3>
                   <p className="mt-1 text-sm text-muted">{d.line}</p>
                 </div>
-                <span className="mt-1 text-sm font-medium whitespace-nowrap underline-offset-4 group-hover:underline">
+                <span className="mt-1 whitespace-nowrap text-sm font-medium underline-offset-4 group-hover:underline">
                   Open demo<span aria-hidden> ↗</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </span>
@@ -41,8 +55,9 @@ export function Demos() {
           </li>
         ))}
       </ul>
-      <p className="mt-12 max-w-xl text-muted">
-        Do not see your type of business? Salons, gyms, tuition centres, hotels and clinics work the same way. Just ask.
+      <p className="mt-14 max-w-xl text-muted">
+        Do not see your type of business? Boutiques, lawyers, event planners, travel agents and more work the same way.
+        Websites start as low as ₹5,000 and the price is negotiable.
       </p>
     </Section>
   );

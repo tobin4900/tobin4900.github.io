@@ -4,7 +4,7 @@ export const site = {
   role: "Websites for local businesses",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   description:
-    "Landing page websites for dental clinics, restaurants, repair shops, interior designers, workshops and stores across India. Starting from ₹5,000, negotiable.",
+    "Landing page websites for dental clinics, restaurants, repair shops, interior designers, workshops and stores across India. Starting as low as ₹5,000, and negotiable.",
   email: "tobin4900@gmail.com",
   /** International format, digits only (used for wa.me and tel: links). */
   whatsappNumber: "919961698747",

@@ -14,7 +14,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 30, color: "#5c574d" }}>{site.name}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, lineHeight: 1.05, letterSpacing: -2 }}>Landing page websites for local businesses.</div>
-          <div style={{ marginTop: 28, fontSize: 32, color: "#b23a1c" }}>{`Starting from ${site.startingPrice} · Negotiable`}</div>
+          <div style={{ marginTop: 28, fontSize: 32, color: "#b23a1c" }}>{`As low as ${site.startingPrice} · Price is negotiable`}</div>
         </div>
       </div>
     ),
