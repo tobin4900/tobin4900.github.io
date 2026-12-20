@@ -11,8 +11,8 @@ const theme = themeStyle({
 });
 
 const WA = "#how";
-const cats = [["Vegetables", "Daily from the farm market", "#d7e8b5"], ["Fruits", "Seasonal and imported", "#f6dcae"], ["Dairy and eggs", "Milk, paneer, curd", "#dfe9f2"], ["Staples", "Rice, dal, oil, atta", "#eadfc8"]];
-const prods = [["Tomatoes", "1 kg", "40"], ["Bananas", "1 dozen", "60"], ["Full cream milk", "500 ml", "34"], ["Basmati rice", "5 kg", "520"], ["Paneer", "200 g", "95"], ["Toor dal", "1 kg", "165"]];
+const cats = [["Vegetables", "Daily from the farm market", "veg", "Fresh carrots and greens in a shopping basket"], ["Fruits", "Seasonal and imported", "fruit", "Oranges and bananas in a wicker basket"], ["Dairy and eggs", "Milk, paneer, curd", "dairy", "A glass of milk with two brown eggs"], ["Staples", "Rice, dal, oil, atta", "staples", "Bowls of rice, lentils and pulses"]];
+const prods = [["Tomatoes", "1 kg", "40", "veg"], ["Bananas", "1 dozen", "60", "fruit"], ["Full cream milk", "500 ml", "34", "dairy"], ["Basmati rice", "5 kg", "520", "staples"], ["Paneer", "200 g", "95", "dairy"], ["Toor dal", "1 kg", "165", "staples"]];
 const steps: ["chat" | "bag" | "truck", string, string][] = [
   ["chat", "Send your list", "Message what you need on WhatsApp. Text or voice note is fine."],
   ["bag", "We pack it fresh", "We confirm the total and pack your order within minutes."],
@@ -42,8 +42,13 @@ export function ShopLanding() {
           <div className="grid grid-cols-2 gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/photos/shop/a.jpg" alt="Basket of fresh tomatoes, squash, cucumber and cabbage" className="lp-r col-span-2 aspect-[16/9] w-full object-cover" />
-            {cats.map(([n, s, c]) => (
-              <div key={n} className="lp-r flex aspect-[3/2] flex-col justify-end p-4" style={{ background: c }}><h2 className="text-xl font-bold">{n}</h2><p className="text-xs opacity-70">{s}</p></div>
+            {cats.map(([n, s, f, a]) => (
+              <div key={n} className="lp-r relative isolate flex aspect-[3/2] flex-col justify-end overflow-hidden p-4 text-white">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/shop/${f}.jpg`} alt={a} loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+                <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                <h2 className="text-xl font-bold">{n}</h2><p className="text-xs text-white/80">{s}</p>
+              </div>
             ))}
           </div>
         </Wrap>
@@ -55,9 +60,11 @@ export function ShopLanding() {
         <Wrap>
           <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Everyday essentials</h2>
           <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {prods.map(([n, u, p]) => (
-              <li key={n} className="lp-line lp-r flex items-center justify-between border bg-white p-5">
-                <div><h3 className="font-bold">{n}</h3><p className="lp-muted text-sm">{u}</p></div>
+            {prods.map(([n, u, p, f]) => (
+              <li key={n} className="lp-line lp-r flex items-center justify-between gap-3 border bg-white p-3 sm:p-4">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/shop/${f}.jpg`} alt="" aria-hidden loading="lazy" className="lp-r h-14 w-14 shrink-0 object-cover sm:h-16 sm:w-16" />
+                <div className="mr-auto min-w-0"><h3 className="font-bold">{n}</h3><p className="lp-muted text-sm">{u}</p></div>
                 <p className="text-xl font-extrabold">₹{p}</p>
               </li>
             ))}
@@ -88,7 +95,7 @@ export function ShopLanding() {
           <Faq items={[["What is the minimum order?", "There is no minimum. Orders above ₹300 get free delivery, otherwise it is ₹30."], ["Can I pay on delivery?", "Yes. UPI, card and cash are all accepted."], ["What if something is not fresh?", "Tell us and we will replace it or refund it, no questions asked."]]} />
         </Wrap>
       </section>
-      <CtaBand title="Fresh groceries, one message away." sub="Free delivery on orders above ₹300." cta="Order now" href="#how" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Fresh groceries, one message away." sub="Free delivery on orders above ₹300." cta="Order now" href="#how" phone="+91 98XXX XXXXX" bg="/photos/shop/fruit.jpg" />
       <SiteFooter name="Fresh Basket" blurb="Your neighbourhood grocery store, delivered in 45 minutes." address="42, 4th Block, Jayanagar, Bengaluru" phone="+91 98XXX XXXXX" hours={[["Every day", "7 AM to 10 PM"]]} />
       <RevealAll />
       <MobileBar label="Order" href="#how" callHref="#area" />

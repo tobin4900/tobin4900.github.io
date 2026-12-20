@@ -46,7 +46,7 @@ export function RestaurantLanding() {
       <section aria-label="From our kitchen" className="py-4">
         <Wrap>
           <ul className="grid grid-cols-3 gap-3 sm:gap-4">
-            {[["b", "Biryani with boiled egg and steamed momos"], ["c", "Butter chicken, fried rice and naan"], ["d", "Rich curry served over rice"]].map(([f, a]) => (
+            {[["b", "Spicy chilli chicken served with momos"], ["c", "Rich curry served over rice"], ["d", "Biryani with boiled egg and steamed momos"]].map(([f, a]) => (
               <li key={f} className="overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/photos/restaurant/${f}.jpg`} alt={a} loading="lazy" className="aspect-square w-full object-cover sm:aspect-[4/3]" />
@@ -80,9 +80,12 @@ export function RestaurantLanding() {
 
       <section id="story" className="py-16 sm:py-24">
         <Wrap className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="lp-soft lp-line grid aspect-[5/4] place-items-center border">
-            <p className="lp-display lp-accent max-w-[12ch] text-center text-4xl leading-tight sm:text-5xl">Cooked slowly. Served warm.</p>
-          </div>
+          <figure className="relative isolate aspect-[5/4] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/restaurant/a.jpg" alt="Butter chicken, fried rice and naan on a wooden table" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 to-transparent" />
+            <figcaption className="lp-display absolute bottom-0 p-6 text-3xl leading-tight text-white sm:p-8 sm:text-4xl">Cooked slowly. Served warm.</figcaption>
+          </figure>
           <div>
             <h2 className="lp-display text-4xl leading-tight sm:text-5xl">A kitchen built on family recipes.</h2>
             <p className="lp-muted mt-5 text-lg leading-relaxed">Chef Ravi Menon learned to cook in his grandmother&apos;s kitchen in Kerala. Spice Route brings those recipes, and the ones he gathered travelling across India, to one table. Spices are ground in-house every morning.</p>
@@ -115,7 +118,7 @@ export function RestaurantLanding() {
           ))}
         </Wrap>
       </section>
-      <CtaBand title="Come hungry. Leave happy." sub="Reserve your table for lunch or dinner, any day of the week." cta="Reserve a table" href="#reserve" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Come hungry. Leave happy." sub="Reserve your table for lunch or dinner, any day of the week." cta="Reserve a table" href="#reserve" phone="+91 98XXX XXXXX" bg="/photos/restaurant/c.jpg" />
       <SiteFooter name="Spice Route" blurb="Recipes from every corner of India, slow-cooked and served warm." address="21, 5th Block, Koramangala, Bengaluru 560095" phone="+91 98XXX XXXXX" hours={[["Lunch", "12 to 3:30 PM"], ["Dinner", "7 to 11 PM"]]} />
       <RevealAll />
       <MobileBar label="Reserve a table" href="#reserve" callHref="#visit" />

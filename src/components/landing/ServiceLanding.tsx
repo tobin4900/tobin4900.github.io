@@ -19,10 +19,10 @@ export type ServiceConfig = {
   servicesTitle: string;
   services: [string, string, string?][];
   listingsTitle?: string;
-  listings?: [string, string, string][];
+  listings?: [string, string, string, string?][];
   why: [IconName, string, string][];
   peopleTitle?: string;
-  people?: [string, string, string][];
+  people?: [string, string, string, string?][];
   stepsTitle?: string;
   steps?: [string, string][];
   quotes: [string, string][];
@@ -113,7 +113,7 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
             <div className="mt-9 flex flex-wrap justify-center gap-3"><a href="#book" className="lp-btn">{c.cta}</a><a href="#services" className="lp-btn-ghost">{c.servicesTitle}</a></div>
             {ph && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={src(0)} alt={ph.alt[0]} className="lp-r mx-auto mt-12 aspect-[16/9] w-full max-w-4xl object-cover shadow-2xl sm:aspect-[2/1]" />
+              <img src={src(0)} alt={ph.alt[0]} className="lp-r mx-auto mt-12 aspect-[4/3] w-full max-w-4xl object-cover object-[50%_30%] shadow-2xl sm:aspect-[16/9]" />
             )}
             <dl className="lp-line mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t pt-8">
               {c.stats.map(([v, l]) => <div key={l}><dd className="lp-display text-2xl sm:text-4xl" style={num}>{v}</dd><dt className="lp-muted mt-0.5 text-xs sm:text-sm">{l}</dt></div>)}
@@ -157,7 +157,7 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
               {ph.files.slice(1).map((_, i) => (
                 <li key={i} className={`overflow-hidden ${i === 0 && ph.files.length === 4 ? "col-span-2 sm:col-span-2" : ""}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src(i + 1)} alt={ph.alt[i + 1] ?? ""} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover sm:aspect-[3/2]" />
+                  <img src={src(i + 1)} alt={ph.alt[i + 1] ?? ""} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover" />
                 </li>
               ))}
             </ul>
@@ -186,9 +186,14 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
           <Wrap>
             <h2 className={H2}>{c.listingsTitle}</h2>
             <ul className="mt-12 grid gap-5 md:grid-cols-3">
-              {c.listings.map(([t, m, p]) => (
+              {c.listings.map(([t, m, p, img]) => (
                 <li key={t} className="lp-card lp-line lp-r overflow-hidden border bg-[var(--bg)]">
-                  <div className="lp-accent-bg lp-grain grid h-40 place-items-center"><Icon name="home" className="h-14 w-14 opacity-90" /></div>
+                  {img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={img} alt={t} loading="lazy" className="h-52 w-full object-cover" />
+                  ) : (
+                    <div className="lp-accent-bg lp-grain grid h-40 place-items-center"><Icon name="home" className="h-14 w-14 opacity-90" /></div>
+                  )}
                   <div className="p-5"><p className="lp-display text-3xl" style={num}>{p}</p><h3 className="mt-1 font-semibold">{t}</h3><p className="lp-muted mt-1 text-sm">{m}</p><a href="#book" className="lp-accent mt-4 inline-block text-sm font-semibold underline underline-offset-4">Schedule a visit</a></div>
                 </li>
               ))}
@@ -210,9 +215,14 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
           <Wrap>
             <h2 className={H2}>{c.peopleTitle}</h2>
             <ul className="mt-12 grid gap-5 md:grid-cols-3">
-              {c.people.map(([n, r, d]) => (
+              {c.people.map(([n, r, d, img]) => (
                 <li key={n} className="lp-card lp-line lp-r flex items-center gap-4 border bg-[var(--field)] p-5 md:flex-col md:items-start md:gap-0">
-                  <span className="lp-soft lp-accent lp-display grid h-14 w-14 shrink-0 place-items-center rounded-full text-2xl md:h-16 md:w-16">{n.replace(/^(Dr\.|Coach|Mr\.|Ms\.)\s*/, "")[0]}</span>
+                  {img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={img} alt={n} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover object-top md:h-28 md:w-28" />
+                  ) : (
+                    <span className="lp-soft lp-accent lp-display grid h-14 w-14 shrink-0 place-items-center rounded-full text-2xl md:h-16 md:w-16">{n.replace(/^(Dr\.|Coach|Mr\.|Ms\.)\s*/, "")[0]}</span>
+                  )}
                   <div className="md:mt-4"><h3 className="text-lg font-semibold">{n}</h3><p className="lp-accent text-sm font-medium">{r}</p><p className="lp-muted mt-1 text-sm">{d}</p></div>
                 </li>
               ))}
@@ -263,7 +273,7 @@ export function ServiceLanding({ cfg, style }: { cfg: ServiceConfig; style: CSSP
         </Wrap>
       </section>
 
-      <CtaBand title={c.ctaTitle} sub={c.blurb} cta={c.cta} phone={c.phone} />
+      <CtaBand title={c.ctaTitle} sub={c.blurb} cta={c.cta} phone={c.phone} bg={ph ? src(ph.files.length - 1) : undefined} />
       <SiteFooter name={c.name} blurb={c.footnote ? `${c.blurb} ${c.footnote}` : c.blurb} address={c.address} phone={c.phone} hours={c.hours} />
       <MobileBar label={c.cta} />
       <RevealAll />

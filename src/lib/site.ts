@@ -2,10 +2,16 @@
 export const site = {
   name: "Tobin Thomas",
   role: "Websites for local businesses",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobin4900.github.io",
   description:
     "Landing page websites for dental clinics, restaurants, repair shops, interior designers, workshops and stores across India. Starting as low as ₹5,000, and negotiable.",
   email: "tobin4900@gmail.com",
+  seoTitle: "Website Design for Local Businesses in India | Landing Pages from ₹5,000",
+  keywords: [
+    "website for small business India", "landing page design India", "cheap website design India", "website for dental clinic",
+    "website for restaurant", "website for mobile repair shop", "interior designer website", "website for salon", "website for gym",
+    "website for coaching centre", "affordable web designer", "website starting at 5000 rupees", "freelance web developer India",
+  ],
   /** International format, digits only (used for wa.me and tel: links). */
   whatsappNumber: "919961698747",
   whatsappDisplay: "+91 99616 98747",

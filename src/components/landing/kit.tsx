@@ -130,9 +130,16 @@ export function Visit({ address, hours, phone, id = "visit" }: { address: string
 }
 
 /** Closing call-to-action band. */
-export function CtaBand({ title, sub, cta, href = "#book", phone }: { title: string; sub: string; cta: string; href?: string; phone: string }) {
+export function CtaBand({ title, sub, cta, href = "#book", phone, bg }: { title: string; sub: string; cta: string; href?: string; phone: string; bg?: string }) {
   return (
-    <section className="lp-accent-bg py-14 sm:py-20">
+    <section className="lp-accent-bg relative isolate overflow-hidden py-14 sm:py-20">
+      {bg && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={bg} alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+          <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--accent)", opacity: 0.88 }} />
+        </>
+      )}
       <Wrap className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
         <div>
           <h2 className="lp-display max-w-xl text-balance text-3xl leading-tight sm:text-5xl">{title}</h2>

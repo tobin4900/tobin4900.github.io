@@ -194,7 +194,7 @@ export function InteriorLanding() {
         </Wrap>
       </section>
 
-      <CtaBand title="Let us design a home you will love." sub="Start with a free consultation. No obligation." cta="Free consultation" href="#consult" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Let us design a home you will love." sub="Start with a free consultation. No obligation." cta="Free consultation" href="#consult" phone="+91 98XXX XXXXX" bg="/photos/interior/p3.jpg" />
       <SiteFooter name="Urban Nest Interiors" blurb="Interior design for apartments and villas across India. Photographs from Pexels." address="3rd Floor, Brigade Road, Bengaluru 560001" phone="+91 98XXX XXXXX" hours={[["Monday to Saturday", "10 AM to 7 PM"], ["Sunday", "By appointment"]]} />
       <MobileBar label="Free consultation" href="#consult" callHref="#visit" />
       <RevealAll />

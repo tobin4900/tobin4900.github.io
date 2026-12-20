@@ -56,7 +56,7 @@ export function WorkshopLanding() {
             {[["b", "Mechanic working under a car on a lift"], ["c", "Mechanic checking a car in a clean service bay"]].map(([f, al]) => (
               <li key={f} className="overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/photos/workshop/${f}.jpg`} alt={al} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+                <img src={`/photos/workshop/${f}.jpg`} alt={al} loading="lazy" className="lp-r aspect-[4/3] w-full object-cover sm:aspect-[3/2]" />
               </li>
             ))}
           </ul>
@@ -121,7 +121,7 @@ export function WorkshopLanding() {
           ]} />
         </Wrap>
       </section>
-      <CtaBand title="Keep your car running right." sub="Book a slot online. Free pickup within 5 km." cta="Book your slot" href="#book" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Keep your car running right." sub="Book a slot online. Free pickup within 5 km." cta="Book your slot" href="#book" phone="+91 98XXX XXXXX" bg="/photos/workshop/c.jpg" />
       <SiteFooter name="Metro Auto Workshop" blurb="Honest multi-brand car service with fixed prices." address="Plot 8, Industrial Area, Hyderabad" phone="+91 98XXX XXXXX" hours={[["Monday to Saturday", "8 AM to 7 PM"]]} soft />
       <RevealAll />
       <MobileBar label="Book service" href="#book" callHref="#book" />

@@ -34,6 +34,25 @@ export function Hero() {
           </a>
         </aside>
       </div>
+      <div className="mx-auto mt-16 max-w-6xl px-5 sm:mt-20 sm:px-8" aria-label="Sample websites">
+        <ul className="grid grid-cols-2 items-start gap-4 sm:grid-cols-3 sm:gap-6">
+          {[
+            ["urban-nest-interiors", "Urban Nest Interiors sample website", "sm:mt-10"],
+            ["smilecare-dental", "SmileCare Dental sample website", ""],
+            ["spice-route-restaurant", "Spice Route restaurant sample website", "hidden sm:block sm:mt-16"],
+          ].map(([slug, alt, cls]) => (
+            <li key={slug} className={cls}>
+              <a href={`/demo/${slug}/`} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-xl border border-border-strong bg-white shadow-[0_20px_50px_-20px_rgba(28,26,22,0.35)] transition-transform hover:-translate-y-1">
+                <span className="flex items-center gap-1.5 border-b border-border-strong bg-[#f1ede4] px-3 py-2" aria-hidden>
+                  <span className="h-2 w-2 rounded-full bg-[#d9d2c3]" /><span className="h-2 w-2 rounded-full bg-[#d9d2c3]" /><span className="h-2 w-2 rounded-full bg-[#d9d2c3]" />
+                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/previews/${slug}.jpg`} alt={alt} width={1280} height={800} className="aspect-[8/5] w-full object-cover object-top" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
       <div className="h-16 sm:h-24" aria-hidden />
     </section>
   );

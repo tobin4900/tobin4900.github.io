@@ -22,9 +22,9 @@ const services = [
   ["Kids dentistry", "A friendly first visit for little ones.", "₹400"],
 ];
 const doctors = [
-  ["Dr. Anita Rao", "Orthodontist", "MDS, 12 years"],
-  ["Dr. Vikram Shah", "Endodontist", "MDS, 9 years"],
-  ["Dr. Meera Nair", "Family dentist", "BDS, 7 years"],
+  ["Dr. Anita Rao", "Orthodontist", "MDS, 12 years", "sheela"],
+  ["Dr. Vikram Shah", "Endodontist", "MDS, 9 years", "arjun"],
+  ["Dr. Karan Nair", "Family dentist", "BDS, 7 years", "rajesh"],
 ];
 const quotes = [
   ["I was dreading my root canal. Dr. Shah explained everything and I felt nothing.", "Rohan M."],
@@ -72,10 +72,10 @@ export function DentalLanding() {
       <section aria-label="The clinic" className="pt-4 sm:pt-10">
         <Wrap>
           <ul className="grid grid-cols-2 gap-3 sm:gap-4">
-            {[["b", "Dental chair beside a window"], ["c", "Treatment room with an X-ray display"]].map(([f, a]) => (
+            {[["b", "Dentist showing a patient a dental model"], ["c", "Dentist chatting with a relaxed patient in the chair"]].map(([f, a]) => (
               <li key={f} className="overflow-hidden rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/photos/dental/${f}.jpg`} alt={a} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+                <img src={`/photos/dental/${f}.jpg`} alt={a} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[3/2]" />
               </li>
             ))}
           </ul>
@@ -100,9 +100,10 @@ export function DentalLanding() {
         <Wrap>
           <h2 className="lp-display max-w-xl text-4xl leading-tight sm:text-5xl">Meet your dentists.</h2>
           <ul className="mt-12 grid gap-6 md:grid-cols-3">
-            {doctors.map(([n, s, e]) => (
+            {doctors.map(([n, s, e, img]) => (
               <li key={n} className="lp-line lp-r flex items-center gap-4 border p-5 md:flex-col md:items-start md:gap-0">
-                <span className="lp-soft lp-accent lp-display grid h-14 w-14 shrink-0 place-items-center rounded-full text-2xl md:h-16 md:w-16">{n.split(" ")[1][0]}</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/photos/people/${img}.jpg`} alt={n} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover object-top md:h-28 md:w-28" />
                 <div className="md:mt-4"><h3 className="text-lg font-semibold">{n}</h3><p className="lp-muted text-sm">{s} · {e}</p></div>
               </li>
             ))}
@@ -165,7 +166,7 @@ export function DentalLanding() {
         </Wrap>
       </section>
 
-      <CtaBand title="Your healthiest smile starts with one visit." sub="Book a check-up this week. Clear prices and no waiting." cta="Book appointment" href="#book" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Your healthiest smile starts with one visit." sub="Book a check-up this week. Clear prices and no waiting." cta="Book appointment" href="#book" phone="+91 98XXX XXXXX" bg="/photos/dental/a.jpg" />
       <SiteFooter name="SmileCare Dental Clinic" blurb="Gentle, modern dentistry for the whole family in Indiranagar, Bengaluru." address="12, 100 Feet Road, Indiranagar, Bengaluru 560038" phone="+91 98XXX XXXXX" hours={[["Monday to Saturday", "10 AM to 7 PM"], ["Sunday", "Closed"]]} />
       <RevealAll />
       <MobileBar label="Book appointment" href="#book" callHref="#book" />

@@ -51,7 +51,7 @@ export function RepairLanding() {
             {[["a", "Technician repairing a phone under a work lamp"], ["c", "Technician working at a microscope on a circuit board"]].map(([f, al]) => (
               <li key={f} className="overflow-hidden rounded-2xl">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/photos/repair/${f === "a" ? "b" : "c"}.jpg`} alt={al} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[2/1]" />
+                <img src={`/photos/repair/${f === "a" ? "b" : "c"}.jpg`} alt={al} loading="lazy" className="aspect-[4/3] w-full object-cover sm:aspect-[3/2]" />
               </li>
             ))}
           </ul>
@@ -117,7 +117,7 @@ export function RepairLanding() {
           ]} />
         </Wrap>
       </section>
-      <CtaBand title="Get your phone fixed today." sub="Walk in or book a slot. Free diagnosis, no fix no charge." cta="Book my repair" href="#visit" phone="+91 98XXX XXXXX" />
+      <CtaBand title="Get your phone fixed today." sub="Walk in or book a slot. Free diagnosis, no fix no charge." cta="Book my repair" href="#visit" phone="+91 98XXX XXXXX" bg="/photos/repair/c.jpg" />
       <SiteFooter name="QuickFix Mobiles" blurb="Fast, honest mobile repairs with a 90-day warranty." address="Shop 14, City Mall Road, Pune 411001" phone="+91 98XXX XXXXX" hours={[["Every day", "10 AM to 9 PM"]]} />
       <RevealAll />
       <MobileBar label="Book repair" href="#visit" />
