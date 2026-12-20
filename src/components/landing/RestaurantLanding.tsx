@@ -30,10 +30,10 @@ export function RestaurantLanding() {
         </Wrap>
       </header>
 
-      <section id="top" className="relative overflow-hidden">
+      <section id="top" className="relative isolate overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/photos/restaurant/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[#140d0a]/80" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#140d0a]/72" />
         <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #c9973f 0 1px, transparent 1px 22px)" }} />
         <Wrap className="relative py-36 text-center sm:py-48">
           <p className="lp-accent text-sm uppercase tracking-[0.3em]">Indian kitchen · Koramangala, Bengaluru</p>
