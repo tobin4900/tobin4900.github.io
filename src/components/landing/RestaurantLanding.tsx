@@ -1,14 +1,14 @@
-import { Playfair_Display, Inter } from "next/font/google";
+import { Marcellus, Karla } from "next/font/google";
 import { BookingForm } from "./BookingForm";
 import { CtaBand, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
-const d = Playfair_Display({ subsets: ["latin"], display: "swap" });
-const b = Inter({ subsets: ["latin"], display: "swap" });
+const d = Marcellus({ subsets: ["latin"], weight: "400", display: "swap" });
+const b = Karla({ subsets: ["latin"], display: "swap" });
 
 const theme = themeStyle({
   bg: "#1d1411", ink: "#f3e6d0", muted: "#b9a78e", accent: "#c9973f", accentInk: "#1b1306",
-  soft: "#2a1d18", line: "#4a372d", dark: "#120b09", darkInk: "#f3e6d0", r: "2px", field: "#2a1d18",
+  soft: "#2a1d18", line: "#4a372d", dark: "#120b09", darkInk: "#f3e6d0", r: "16px", field: "#2a1d18",
   fontD: d.style.fontFamily, fontB: b.style.fontFamily,
 });
 
@@ -22,47 +22,60 @@ export function RestaurantLanding() {
   return (
     <div className="lp min-h-screen pb-16 md:pb-0" style={theme}>
       <Ribbon />
-      <header className="absolute inset-x-0 z-20">
-        <Wrap className="flex h-20 items-center justify-between">
-          <a href="#top" className="lp-display text-2xl tracking-wide">Spice Route</a>
-          <nav className="hidden gap-8 text-sm uppercase tracking-widest md:flex" aria-label="Page"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
-          <a href="#reserve" className="lp-btn-ghost !px-5 !py-2.5 text-sm">Reserve</a>
+      <header className="sticky top-0 z-30 px-3 pt-3">
+        <Wrap className="lp-line flex h-14 items-center justify-between rounded-full border bg-[#1d1411]/85 !px-5 backdrop-blur sm:h-16">
+          <a href="#top" className="lp-display text-xl tracking-wide sm:text-2xl">Spice Route</a>
+          <nav className="hidden gap-8 text-sm md:flex" aria-label="Page"><a href="#signature">Signature dishes</a><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></nav>
+          <a href="#reserve" className="lp-btn !rounded-full !px-5 !py-2 text-sm">Reserve</a>
         </Wrap>
       </header>
 
       <section id="top" className="relative isolate overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/photos/restaurant/a.jpg" alt="" aria-hidden className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[#140d0a]/72" />
-        <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "repeating-linear-gradient(45deg, #c9973f 0 1px, transparent 1px 22px)" }} />
-        <Wrap className="relative py-36 text-center sm:py-48">
-          <p className="lp-accent text-sm uppercase tracking-[0.3em]">Indian kitchen · Koramangala, Bengaluru</p>
-          <h1 className="lp-display mx-auto mt-6 max-w-4xl text-5xl leading-[1.05] text-balance sm:text-8xl">Recipes from every corner of India.</h1>
-          <p className="lp-muted mx-auto mt-6 max-w-xl text-lg">Slow-cooked gravies, charcoal grills and biryani sealed in the pot. Open for lunch and dinner, every day.</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3"><a href="#reserve" className="lp-btn">Reserve a table</a><a href="#menu" className="lp-btn-ghost">See the menu</a></div>
+        <span aria-hidden className="absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full bg-[#c9973f]/10 blur-3xl" />
+        <Wrap className="grid items-center gap-12 py-12 sm:py-20 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <p className="lp-accent inline-flex items-center gap-2 rounded-full border border-[color:var(--line)] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em]"><span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />Koramangala, Bengaluru</p>
+            <h1 className="lp-display mt-6 text-balance text-[2.8rem] leading-[1.02] sm:text-7xl">Recipes from every corner of India.</h1>
+            <p className="lp-muted mt-6 max-w-md text-lg leading-relaxed">Slow-cooked gravies, charcoal grills and biryani sealed in the pot. Open for lunch and dinner, every day.</p>
+            <div className="mt-9 flex flex-wrap gap-3"><a href="#reserve" className="lp-btn !rounded-full !px-7 !py-4">Reserve a table</a><a href="#menu" className="lp-btn-ghost !rounded-full !px-7 !py-4">See the menu</a></div>
+            <dl className="mt-12 flex gap-10">{[["4.7", "Google rating"], ["40+", "Dishes"], ["8 yrs", "In Bengaluru"]].map(([v, l]) => <div key={l}><dd className="lp-display text-3xl">{v}</dd><dt className="lp-muted text-xs">{l}</dt></div>)}</dl>
+          </div>
+          <div className="grid grid-cols-[1.15fr_0.85fr] grid-rows-[auto_auto] gap-3 sm:gap-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/restaurant/a.jpg" alt="Butter chicken, fried rice and naan on a wooden table" className="row-span-2 h-full min-h-[22rem] w-full rounded-[1.75rem] object-cover sm:min-h-[30rem]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/photos/restaurant/c.jpg" alt="Rich curry served over rice" className="aspect-square w-full rounded-[1.75rem] object-cover" />
+            <div className="lp-accent-bg flex flex-col justify-end rounded-[1.75rem] p-5"><p className="lp-display text-3xl leading-none">Open daily</p><p className="mt-2 text-sm opacity-80">Lunch 12 to 3:30 PM<br />Dinner 7 to 11 PM</p></div>
+          </div>
         </Wrap>
       </section>
 
-      <section aria-label="From our kitchen" className="py-4">
+      <section id="signature" className="py-16 sm:py-24">
         <Wrap>
-          <ul className="grid grid-cols-3 gap-3 sm:gap-4">
-            {[["b", "Spicy chilli chicken served with momos"], ["c", "Rich curry served over rice"], ["d", "Biryani with boiled egg and steamed momos"]].map(([f, a]) => (
-              <li key={f} className="overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/photos/restaurant/${f}.jpg`} alt={a} loading="lazy" className="aspect-square w-full object-cover sm:aspect-[4/3]" />
-              </li>
+          <p className="lp-accent text-sm uppercase tracking-[0.25em]">From our kitchen</p>
+          <h2 className="lp-display mt-3 max-w-xl text-4xl leading-tight sm:text-6xl">The dishes people come back for.</h2>
+          <div className="mt-12 grid gap-6 sm:grid-cols-3 sm:gap-5">
+            {[["b", "Chilli chicken with momos", "Wok-tossed, spicy and crisp, served with steamed momos.", "290", "Spicy chilli chicken served with momos", ""], ["c", "Butter chicken", "Tomato and cream gravy, kasuri methi, over steamed rice.", "360", "Rich curry served over rice", "sm:mt-12"], ["d", "Hyderabadi dum biryani", "Slow-cooked in a sealed pot, with boiled egg and raita.", "340", "Biryani with boiled egg and steamed momos", "sm:mt-24"]].map(([f, n, ds, p, alt, off]) => (
+              <article key={f} className={`rv group ${off}`}>
+                <div className="overflow-hidden rounded-[1.75rem]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/photos/restaurant/${f}.jpg`} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-105" />
+                </div>
+                <div className="mt-4 flex items-baseline justify-between gap-4"><h3 className="lp-display text-2xl">{n}</h3><span className="lp-accent text-lg">₹{p}</span></div>
+                <p className="lp-muted mt-1 text-sm leading-relaxed">{ds}</p>
+              </article>
             ))}
-          </ul>
+          </div>
         </Wrap>
       </section>
 
-      <section id="menu" className="lp-line border-y py-16 sm:py-24">
+      <section id="menu" className="lp-soft py-16 sm:py-24">
         <Wrap>
-          <h2 className="lp-display text-center text-4xl sm:text-6xl">The Menu</h2>
+          <h2 className="lp-display text-center text-4xl sm:text-6xl">The menu</h2>
           <p className="lp-muted mt-3 text-center">A short selection. Ask your server about today&apos;s specials.</p>
-          <div className="mx-auto mt-14 grid max-w-5xl gap-14 md:grid-cols-2">
+          <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
             {menu.map(([cat, items]) => (
-              <div key={cat}>
+              <div key={cat} className="lp-line rounded-3xl border bg-[color:var(--bg)] p-7 sm:p-9">
                 <h3 className="lp-accent text-sm uppercase tracking-[0.25em]">{cat}</h3>
                 <ul className="mt-5 space-y-6">
                   {items.map(([n, ds, p]) => (
@@ -80,7 +93,7 @@ export function RestaurantLanding() {
 
       <section id="story" className="py-16 sm:py-24">
         <Wrap className="grid items-center gap-12 lg:grid-cols-2">
-          <figure className="relative isolate aspect-[5/4] overflow-hidden">
+          <figure className="relative isolate aspect-[5/4] overflow-hidden rounded-[1.75rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/photos/restaurant/a.jpg" alt="Butter chicken, fried rice and naan on a wooden table" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/70 to-transparent" />

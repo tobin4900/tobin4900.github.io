@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { Included } from "@/components/Included";
 import { Pricing } from "@/components/Pricing";
 import { Process } from "@/components/Process";
+import { RevealMain } from "@/components/RevealMain";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <RevealMain />
     </>
   );
 }

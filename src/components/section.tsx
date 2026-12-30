@@ -8,11 +8,11 @@ export function Section({ id, children, className = "" }: { id?: string; childre
   );
 }
 
-export function Heading({ title, lead }: { title: string; lead?: string }) {
+export function Heading({ title, lead, dark = false }: { title: string; lead?: string; dark?: boolean }) {
   return (
     <div className="mb-10 max-w-2xl sm:mb-14">
       <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl">{title}</h2>
-      {lead && <p className="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">{lead}</p>}
+      {lead && <p className={`mt-4 text-pretty text-base leading-relaxed sm:text-lg ${dark ? "text-bg/70" : "text-muted"}`}>{lead}</p>}
     </div>
   );
 }

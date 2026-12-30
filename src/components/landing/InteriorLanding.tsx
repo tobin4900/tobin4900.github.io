@@ -1,25 +1,25 @@
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Work_Sans } from "next/font/google";
 import { BookingForm } from "./BookingForm";
 import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Visit, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const d = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
-const b = Manrope({ subsets: ["latin"], display: "swap" });
+const b = Work_Sans({ subsets: ["latin"], display: "swap" });
 
 const theme = themeStyle({
   bg: "#f5f0e8", ink: "#231c16", muted: "#6b5f52", accent: "#9c4a2a", accentInk: "#ffffff",
-  soft: "#ebe3d6", line: "#d9cfbf", dark: "#231c16", darkInk: "#f5f0e8", r: "2px", field: "#fbf8f3",
+  soft: "#ebe3d6", line: "#d9cfbf", dark: "#231c16", darkInk: "#f5f0e8", r: "12px", field: "#fbf8f3",
   fontD: d.style.fontFamily, fontB: b.style.fontFamily,
 });
 
 const P = "/photos/interior";
 const projects: { img: string; name: string; meta: string; ratio: string; alt: string }[] = [
-  { img: "p1", name: "Skyline 3BHK", meta: "Contemporary · Bengaluru · 1,450 sq ft", ratio: "aspect-[3/4]", alt: "Living room with a wood-panelled feature wall and a tan leather sofa" },
-  { img: "p2", name: "Zen Apartment", meta: "Minimal · Pune · 900 sq ft", ratio: "aspect-[3/2]", alt: "Bright living room with a white TV unit and warm wooden flooring" },
-  { img: "detail", name: "Marble Penthouse", meta: "Luxury · Mumbai · 2,800 sq ft", ratio: "aspect-[3/4]", alt: "Styled corner with a tall vase, lamp and soft furnishings" },
-  { img: "p3", name: "Heritage Villa", meta: "Classic · Kochi · 3,200 sq ft", ratio: "aspect-[16/9]", alt: "Spacious living room with a patterned rug and colourful accents" },
-  { img: "p4", name: "Urban Loft", meta: "Industrial · Delhi · 1,100 sq ft", ratio: "aspect-[3/2]", alt: "Living room with pendant lights and a wooden accent wall" },
-  { img: "p5", name: "Studio 2BHK", meta: "Modern · Hyderabad · 1,000 sq ft", ratio: "aspect-[3/2]", alt: "Compact apartment with a dining nook and large windows" },
+  { img: "p1", name: "Skyline 3BHK", meta: "Contemporary · Bengaluru · 1,450 sq ft", ratio: "md:col-span-7", alt: "Living room with a wood-panelled feature wall and a tan leather sofa" },
+  { img: "p2", name: "Zen Apartment", meta: "Minimal · Pune · 900 sq ft", ratio: "md:col-span-5", alt: "Bright living room with a white TV unit and warm wooden flooring" },
+  { img: "detail", name: "Marble Penthouse", meta: "Luxury · Mumbai · 2,800 sq ft", ratio: "md:col-span-5", alt: "Styled corner with a tall vase, lamp and soft furnishings" },
+  { img: "p3", name: "Heritage Villa", meta: "Classic · Kochi · 3,200 sq ft", ratio: "md:col-span-7", alt: "Spacious living room with a patterned rug and colourful accents" },
+  { img: "p4", name: "Urban Loft", meta: "Industrial · Delhi · 1,100 sq ft", ratio: "md:col-span-6", alt: "Living room with pendant lights and a wooden accent wall" },
+  { img: "p5", name: "Studio 2BHK", meta: "Modern · Hyderabad · 1,000 sq ft", ratio: "md:col-span-6", alt: "Compact apartment with a dining nook and large windows" },
 ];
 
 const services: [string, string][] = [
@@ -82,11 +82,11 @@ export function InteriorLanding() {
             <h2 className="lp-display max-w-xl text-balance text-4xl font-medium leading-[1.05] sm:text-6xl">Spaces we have designed</h2>
             <p className="lp-muted max-w-sm">A small selection of recent homes. Every project begins with listening to how you live.</p>
           </div>
-          <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>figure]:mb-5">
+          <div className="mt-12 grid gap-4 md:grid-cols-12 md:gap-5">
             {projects.map((p) => (
-              <figure key={p.name} className="group relative break-inside-avoid overflow-hidden">
+              <figure key={p.name} className={`group lp-r relative h-72 overflow-hidden sm:h-80 md:h-[24rem] ${p.ratio}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${P}/${p.img}.jpg`} alt={p.alt} loading="lazy" className={`${p.ratio} w-full object-cover transition-transform duration-700 group-hover:scale-105`} />
+                <img src={`${P}/${p.img}.jpg`} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-5 pt-16 text-white">
                   <p className="lp-display text-2xl font-medium">{p.name}</p><p className="text-xs text-white/80">{p.meta}</p>
                 </figcaption>

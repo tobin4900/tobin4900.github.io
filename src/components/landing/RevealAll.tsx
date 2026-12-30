@@ -13,6 +13,16 @@ export function RevealAll() {
     document.querySelectorAll<HTMLElement>(".lp section > div, .lp footer > div").forEach((el) => {
       if (el.getBoundingClientRect().top > window.innerHeight * 0.9) { el.classList.add("rv"); io.observe(el); }
     });
+    // Elements marked .rv in the markup are revealed the same way, wherever they are on the page.
+    document.querySelectorAll<HTMLElement>(".lp .rv:not(.in)").forEach((el) => io.observe(el));
+    // Stagger siblings so rows of cards cascade in instead of appearing together.
+    const seen = new Map<Element, number>();
+    document.querySelectorAll<HTMLElement>(".lp .rv").forEach((el) => {
+      const p = el.parentElement!;
+      const n = seen.get(p) ?? 0;
+      seen.set(p, n + 1);
+      el.style.setProperty("--rd", `${Math.min(n, 5) * 0.09}s`);
+    });
     return () => io.disconnect();
   }, []);
   return null;

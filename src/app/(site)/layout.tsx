@@ -1,8 +1,8 @@
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Hanken_Grotesk, Young_Serif } from "next/font/google";
 import { profileLinks, site } from "@/lib/site";
 
-const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
 
 const jsonLd = {
   "@context": "https://schema.org",

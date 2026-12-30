@@ -1,8 +1,8 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Rethink_Sans } from "next/font/google";
 import { CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
-const f = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap" });
+const f = Rethink_Sans({ subsets: ["latin"], display: "swap" });
 
 const theme = themeStyle({
   bg: "#f3f6e9", ink: "#17361f", muted: "#4f6a54", accent: "#2f7d32", accentInk: "#ffffff",

@@ -33,8 +33,8 @@ export const included = [
 ] as const;
 
 export const steps = [
-  ["Tell me about your business", "Share what you do, who your customers are and any photos or logo you have. A WhatsApp message is enough."],
-  ["See the design", "I send you the page for your review, with your content in place."],
-  ["Ask for changes", "Tell me what to adjust until you are happy with it."],
+  ["Meet and share your details", "We talk for 20 to 30 minutes, on a phone call, a video meeting or in person if you are nearby. Tell me about your business, your customers, your services and prices. Then send your logo, photos and any other info on WhatsApp or email."],
+  ["See the design", "I build your page with your content in place and send it to you for review."],
+  ["Ask for changes", "Tell me what to adjust, as many times as needed, until you are happy with it."],
   ["Go live", "I help with the domain and hosting and publish the site. You can reach me afterwards if anything needs changing."],
 ] as const;

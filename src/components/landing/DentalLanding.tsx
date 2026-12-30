@@ -1,10 +1,10 @@
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Fraunces, Albert_Sans } from "next/font/google";
 import { BookingForm } from "./BookingForm";
 import { CallLinks, CtaBand, Faq, Icon, MobileBar, Ribbon, SiteFooter, Stars, Wrap, themeStyle, PhotoBg } from "./kit";
 import { RevealAll } from "./RevealAll";
 
 const d = Fraunces({ subsets: ["latin"], display: "swap" });
-const b = DM_Sans({ subsets: ["latin"], display: "swap" });
+const b = Albert_Sans({ subsets: ["latin"], display: "swap" });
 
 const theme = themeStyle({
   bg: "#ffffff", ink: "#0d2b2a", muted: "#4d6462", accent: "#0f6b66", accentInk: "#ffffff",
@@ -64,7 +64,7 @@ export function DentalLanding() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/photos/dental/a.jpg" alt="Modern, bright treatment room with a dental chair" className="absolute inset-x-[8%] bottom-0 top-[6%] h-[94%] w-[84%] rounded-t-[999px] object-cover" />
             </div>
-            <div className="lp-line absolute -left-3 bottom-10 rounded-xl border bg-white p-4 shadow-lg sm:-left-8"><p className="lp-muted text-xs">Next free slot</p><p className="font-semibold">Today, 4:30 PM</p></div>
+            <div className="lp-line absolute -left-3 bottom-10 rounded-xl border bg-white p-4 shadow-lg sm:-left-8"><p className="lp-muted text-xs">Next free slot</p><p className="mt-0.5 font-semibold">Today, 4:30 PM</p></div>
             <div className="lp-line absolute -right-2 top-16 rounded-xl border bg-white p-4 shadow-lg sm:-right-6"><Stars /><p className="mt-1 text-xs font-medium">Rated by 640 patients</p></div>
           </div>
         </Wrap>

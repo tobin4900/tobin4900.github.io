@@ -11,7 +11,8 @@ export type FormField = {
 };
 
 /** Demo-only form: shows a confirmation on submit and sends nothing. */
-export function BookingForm({ fields, cta, success }: { fields: FormField[]; cta: string; success: string }) {
+export function BookingForm({ fields, cta, success, line = false }: { fields: FormField[]; cta: string; success: string; line?: boolean }) {
+  const inp = line ? "lp-input-line" : "lp-input";
   const [name, setName] = useState<string | null>(null);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -31,23 +32,23 @@ export function BookingForm({ fields, cta, success }: { fields: FormField[]; cta
     );
 
   return (
-    <form onSubmit={onSubmit} className="lp-line lp-r space-y-4 border bg-[color:var(--field)] p-6 sm:p-8">
+    <form onSubmit={onSubmit} className={line ? "space-y-7" : "lp-line lp-r space-y-4 border bg-[color:var(--field)] p-6 sm:p-8"}>
       {fields.map((f) => (
         <div key={f.name}>
           <label htmlFor={f.name} className="mb-1.5 block text-sm font-medium">{f.label}</label>
           {f.type === "select" ? (
-            <select id={f.name} name={f.name} required defaultValue="" className="lp-input">
+            <select id={f.name} name={f.name} required defaultValue="" className={inp}>
               <option value="" disabled>Select</option>
               {f.options?.map((o) => <option key={o}>{o}</option>)}
             </select>
           ) : f.type === "textarea" ? (
-            <textarea id={f.name} name={f.name} rows={3} placeholder={f.placeholder} className="lp-input" />
+            <textarea id={f.name} name={f.name} rows={3} placeholder={f.placeholder} className={inp} />
           ) : (
-            <input id={f.name} name={f.name} type={f.type ?? "text"} required placeholder={f.placeholder} className="lp-input" />
+            <input id={f.name} name={f.name} type={f.type ?? "text"} required placeholder={f.placeholder} className={inp} />
           )}
         </div>
       ))}
-      <button type="submit" className="lp-btn w-full">{cta}</button>
+      <button type="submit" className={`lp-btn ${line ? "mt-2 !px-10" : "w-full"}`}>{cta}</button>
     </form>
   );
 }

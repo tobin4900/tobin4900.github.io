@@ -8,7 +8,7 @@ const b = Barlow({ subsets: ["latin"], weight: ["400", "500", "600"], display: "
 
 const theme = themeStyle({
   bg: "#17171a", ink: "#f4f4f0", muted: "#a3a3a8", accent: "#f5b800", accentInk: "#17171a",
-  soft: "#202024", line: "#34343a", dark: "#f5b800", darkInk: "#17171a", r: "2px", field: "#202024",
+  soft: "#202024", line: "#34343a", dark: "#f5b800", darkInk: "#17171a", r: "18px", field: "#202024",
   fontD: d.style.fontFamily, fontB: b.style.fontFamily,
 });
 
@@ -69,11 +69,11 @@ export function WorkshopLanding() {
           <p className="lp-muted mt-2">Prices shown for hatchbacks. Sedans and SUVs are quoted on booking.</p>
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {packs.map(([n, p, f], i) => (
-              <li key={n} className={`lp-line border p-7 ${i === 1 ? "lp-accent-bg" : ""}`}>
+              <li key={n} className={`lp-line lp-r border p-7 ${i === 1 ? "lp-accent-bg" : ""}`}>
                 <h3 className="lp-display text-3xl font-bold uppercase">{n}</h3>
                 <p className="lp-display mt-2 text-6xl font-bold">{p}</p>
                 <ul className="mt-6 space-y-2 text-sm">{f.map((x) => <li key={x} className="flex gap-2"><Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />{x}</li>)}</ul>
-                <a href="#book" className={`mt-7 block py-3 text-center text-sm font-semibold uppercase tracking-wider ${i === 1 ? "bg-[#17171a] text-white" : "lp-accent-bg"}`}>Book this</a>
+                <a href="#book" className={`mt-7 block rounded-xl py-3 text-center text-sm font-semibold uppercase tracking-wider ${i === 1 ? "bg-[#17171a] text-white" : "lp-accent-bg"}`}>Book this</a>
               </li>
             ))}
           </ul>
